@@ -31,6 +31,12 @@ window.RR_CATALOG = {
 
   /* TOOLS section (apps sold outside the Asset Store). track = click-counter key prefix (keep it). */
   tools: [
+    { slug: "trailer-cutter", name: "Trailer Cutter", track: "tc",
+      blurb: "Cut your game trailer on the music's bars: Auto Cut, 20 transitions, effects, Shorts and store copies.",
+      price: 19.99, platform: "runs on your PC", img: "tool-trailer-cutter.webp",
+      alt: "Trailer Cutter: the trailer timeline cut on the music's bars",
+      buy: "https://ragerun.itch.io/trailer-cutter", buyLabel: "Buy on itch.io", page: "trailer-cutter/",
+      live: "2026-12-02" /* launched 2 Dec 2026 (itch.io page Public) */ },
     { slug: "vertical-shorts-editor", name: "Vertical Shorts Editor", track: "vse",
       blurb: "Make Shorts of your game in minutes: timeline, big text, transitions, end cards and posting texts.",
       price: 12.99, platform: "runs on your PC", img: "tool-vertical-shorts-editor.webp",

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trailer Cutter – cut a game trailer on the music's bars | RageRun Games</title>
+<meta name="description" content="A Windows app that cuts your game trailer on the music's bars: Auto Cut, vertical Shorts, store copies and ready-made posting texts. Runs on your own PC. $19.99.">
+<meta property="og:title" content="RageRun Trailer Cutter">
+<meta property="og:description" content="Cut a game trailer on the music's bars. Auto Cut, vertical Shorts, store copies and posting texts. Windows, runs on your PC.">
+<meta property="og:image" content="https://ragerungames.com/trailer-cutter/media/card.webp">
+<meta name="theme-color" content="#10131c">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  /* Trailer Cutter: dark navy panels, teal accent */
+  .theme-vse { --bg: #0f1722; --bg2: #162132; --card: #1c2a3f; --ink: #ecf0f6; --muted: #9aa8bd; --accent: #2dd4bf; --accent-ink: #04201c; --accent2: #ffd43b; --line: rgba(255,255,255,.10); }
+  .theme-vse .eyebrow { color: var(--accent2); }
+  .theme-vse .hero-bg { filter: blur(3px) brightness(.45); background-color: #0f1722; }
+  .sale { display: inline-block; background: var(--accent2); color: #1a1500; font: 700 14px var(--head); padding: 4px 12px; border-radius: 999px; margin-left: 10px; vertical-align: middle; }
+  .price { font: 700 15px var(--head); color: var(--muted); margin-top: 12px; }
+  .price b { color: var(--ink); font-size: 22px; margin-right: 6px; }
+  .trailer-video { width: 100%; aspect-ratio: 16/9; border-radius: var(--radius); background: #000; box-shadow: 0 24px 60px rgba(0,0,0,.35); margin-top: 30px; display: block; }
+  .rows.side img.loop { aspect-ratio: 16/9; height: auto; object-fit: contain; background: #000; }
+  .theme-vse .wish::after { background: linear-gradient(180deg, rgba(10,10,16,.78), rgba(10,10,16,.9)); }
+  .faq { max-width: 820px; margin: 30px auto 0; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin: 10px 0; }
+  .faq summary { cursor: pointer; font: 700 18px var(--head); }
+  .faq p { color: var(--muted); margin: 10px 0 0; }
+  .specs { max-width: 820px; margin: 26px auto 0; border-collapse: collapse; width: 100%; }
+  .specs td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .specs td:first-child { color: var(--muted); width: 32%; font-weight: 700; }
+  .legal { font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body class="theme-vse">
+<header class="bar"><div class="wrap">
+  <a class="brand" href="../index.html"><b>RR</b>RageRun Games</a>
+  <nav><a href="#trailer">Trailer</a><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#faq">FAQ</a></nav>
+  <a class="btn btn-steam buy-button" href="https://ragerun.itch.io/trailer-cutter" target="_blank" rel="noopener">Buy $19.99</a>
+</div></header>
+
+<main>
+<section class="hero" aria-label="Trailer Cutter">
+  <div class="hero-bg" style="background-image:url('media/hero.webp')"></div>
+  <div class="hero-inner">
+    <h1 style="font-family:var(--head);font-size:clamp(40px,7vw,78px);line-height:1;margin:0">Trailer Cutter</h1>
+    <div class="hero-copy"><p class="tagline">Your gameplay, cut on the beat.</p>
+    <p class="sub">A Windows app that makes your game trailer from your own recordings. Pick the music, press Auto Cut, and your best moments land on the bars with the title on the drop. Then export the trailer, store copies, vertical Shorts and the posting texts. It runs on your own PC.</p></div>
+    <div class="cta">
+      <a class="btn btn-steam buy-button" href="https://ragerun.itch.io/trailer-cutter" target="_blank" rel="noopener">Buy now: $19.99</a>
+      <a class="btn btn-ghost" href="#trailer">Watch the trailer</a>
+    </div>
+    <p class="price sale-line"><span class="sale">Launch sale: 50% off</span></p>
+    <div class="facts"><span>Windows 10 and 11</span><span>1080p trailers, 1080x1920 Shorts</span><span>Runs on your PC</span><span>No account, no upload</span><span>Free 1.x updates</span></div>
+  </div>
+</section>
+
+<section id="trailer"><div class="wrap center">
+  <span class="eyebrow">Trailer</span>
+  <h2 class="big">From raw gameplay to finished trailer</h2>
+  <video class="trailer-video" src="media/trailer.mp4" poster="media/card.webp" controls preload="none" playsinline></video>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="center"><span class="eyebrow">How it works</span><h2 class="big">Record. Pick music. Auto Cut.</h2><p class="lead">Made for indie developers who need a trailer, store videos and Shorts without a week in a video editor.</p></div>
+  <div class="rows side">
+    <div class="row">
+      <div class="text"><h3>Auto Cut puts your best moments on the bars</h3><p>Add takes from any engine, OBS or Game Bar and pick a track. The app measures the tempo, bars and the drop, finds the busiest moments of your takes and lays them on the beat. Four shapes (Classic, Teaser, Feature tour, Fast montage), and Try another gives a different good version.</p></div>
+      <img class="loop" src="media/ss_01_auto_cut.webp" alt="Auto Cut filling the timeline on the music's bars" width="1920" height="1080">
+    </div>
+    <div class="row">
+      <div class="text"><h3>Edit like a trailer, not like a film</h3><p>Drag cuts to reorder, drag an edge to change the length (it snaps to the bar), pick the moment inside a take, draw speed curves and freeze frames, and drag any of 20 transitions and effects onto your cuts. Or start empty and build it all by hand. Titles and end cards sit over your gameplay, with a live preview while you type.</p></div>
+      <img class="loop" src="media/ss_02_timeline.webp" alt="The timeline with cuts, transitions and the inspector" width="1920" height="1080">
+    </div>
+    <div class="row">
+      <div class="text"><h3>One export for every store</h3><p>The Export pack makes the master, store copies cut to the rules of Steam, the Unity Asset Store, Epic and App Store previews, a Discord promo that fits 10, 20 or 50 MB, YouTube chapters, screenshots and a thumbnail, all at -14 LUFS with the true peak checked on the real file.</p></div>
+      <img class="loop" src="media/ss_03_export_pack.webp" alt="The Export pack with store copies and posting texts" width="1920" height="1080">
+    </div>
+    <div class="row">
+      <div class="text"><h3>Vertical Shorts in seven styles</h3><p>Full screen, Panel, Big panel, Caption bar, Blur fill, Split screen and Headline, with a live preview of each. Every cut is framed on the action, and the posting texts for YouTube, X and Discord are written for you.</p></div>
+      <img class="loop" src="media/ss_04_shorts.webp" alt="Vertical Shorts in the Panel, Big panel, Caption bar and Split screen styles" width="1920" height="1080">
+    </div>
+  </div>
+</div></section>
+
+<section id="features" class="band"><div class="wrap">
+  <div class="center"><span class="eyebrow">Features</span><h2 class="big">What's in the box</h2></div>
+  <ul class="feats">
+    <li>Auto Cut on the music's bars: tempo, sections and the drop measured for you, four shapes, Try another</li>
+    <li>Trailer timeline: reorder, trim to the bar, draw your own speed curve, freeze frames; or start empty and cut it all by hand</li>
+    <li>20 transitions with a quick bar, length dragged on the timeline, and the trailer keeps its exact length</li>
+    <li>Effects tab: colour looks, zoom punch, shake, flash hits, glitch, blur and vignette on any cut, with a hover preview</li>
+    <li>Title and end cards over your gameplay with live previews, never a plain dark screen</li>
+    <li>Your own text layers: presets, saved styles, animations, punch on every beat, letter spacing</li>
+    <li>Music tab with your own folders, search and listen, plus five original starter tracks free to use in your videos</li>
+    <li>Loudness at -14 LUFS, true peak checked on the real exported file, and a report card</li>
+    <li>Export pack: Steam, Unity Asset Store, Epic and App Store copies, Discord promo, YouTube chapters, stills</li>
+    <li>Vertical Shorts in seven styles, each cut framed on the action</li>
+    <li>Long Video Maker for tutorials and devlogs: chapters, step cards, lower thirds, zooms, mic voice-over, music that ducks under your voice</li>
+    <li>Optional AI Director that builds, reviews and writes posting texts for you, with your own key, Claude Code or Codex sign-in. Give it a trailer you like and it matches its cut rhythm (it never uploads your videos or music)</li>
+    <li>Optional voices from your own ElevenLabs account for long videos</li>
+    <li>Autosave and recovery, a Find them... button for moved files, plain-language errors</li>
+    <li>An example project and a nine-step guided tour</li>
+  </ul>
+</div></section>
+
+<section id="screenshots"><div class="wrap">
+  <div class="center"><span class="eyebrow">Screenshots</span><h2 class="big">A closer look</h2></div>
+  <div class="gallery">
+    <button data-full="media/ss_01_auto_cut.webp" aria-label="Open screenshot: Auto Cut"><img src="media/ss_01_auto_cut_t.webp" alt="Auto Cut" width="640" height="360"></button>
+    <button data-full="media/ss_02_timeline.webp" aria-label="Open screenshot: Timeline"><img src="media/ss_02_timeline_t.webp" alt="Timeline" width="640" height="360"></button>
+    <button data-full="media/ss_03_export_pack.webp" aria-label="Open screenshot: Export pack"><img src="media/ss_03_export_pack_t.webp" alt="Export pack" width="640" height="360"></button>
+    <button data-full="media/ss_04_shorts.webp" aria-label="Open screenshot: Vertical Shorts"><img src="media/ss_04_shorts_t.webp" alt="Vertical Shorts" width="640" height="360"></button>
+    <button data-full="media/ss_05_music.webp" aria-label="Open screenshot: Music tab"><img src="media/ss_05_music_t.webp" alt="Music tab" width="640" height="360"></button>
+    <button data-full="media/ss_06_long_video.webp" aria-label="Open screenshot: Long Video Maker"><img src="media/ss_06_long_video_t.webp" alt="Long Video Maker" width="640" height="360"></button>
+    <button data-full="media/ss_07_cards.webp" aria-label="Open screenshot: Title and end cards"><img src="media/ss_07_cards_t.webp" alt="Title and end cards" width="640" height="360"></button>
+    <button data-full="media/ss_08_report.webp" aria-label="Open screenshot: Report card"><img src="media/ss_08_report_t.webp" alt="Report card" width="640" height="360"></button>
+  </div>
+</div></section>
+
+<section id="faq" class="band"><div class="wrap">
+  <div class="center"><span class="eyebrow">Good to know</span><h2 class="big">Questions</h2></div>
+  <div class="faq">
+    <details><summary>Does it record my screen?</summary><p>No. Record with OBS, your engine's recorder or Windows Game Bar, then cut here. It works with footage from any engine.</p></details>
+    <details><summary>Is it a full video editor?</summary><p>No. It's built for trailers, Shorts and tutorials: cutting on the music, cards, text, transitions and exports. It has text layers, transitions and per-cut effects, but not unlimited tracks and keyframes like a film editor.</p></details>
+    <details><summary>Does it upload my videos?</summary><p>No. Everything stays on your PC: no account, no tracking. The posting texts are ready to copy, and you drag the finished files into YouTube, Steam or your store yourself.</p></details>
+    <details><summary>Do I need the AI Director or ElevenLabs?</summary><p>No, both are optional and off until you connect your own key. The app works fully without them. The Director sends only text, numbers and small still frames, never your videos or music.</p></details>
+    <details><summary>"Windows protected your PC"?</summary><p>The app is new and not code-signed yet, so SmartScreen may warn you the first time. Click <em>More info</em>, then <em>Run anyway</em>. You only do this once. Unsure? Email us before you run it.</p></details>
+    <details><summary>Can I use the videos commercially?</summary><p>Yes. The videos you make are yours. Use footage, music and fonts you have the rights to. The five starter music tracks that come with the app are free to use in your own videos.</p></details>
+    <details><summary>How do I get it after buying?</summary><p>itch.io handles the payment and emails you a download link. It's also in your itch.io library, with every 1.x update. Installer or portable zip.</p></details>
+    <details><summary>Refunds?</summary><p>Within 14 days, no questions asked. Email <a href="mailto:support@ragerungames.com">support@ragerungames.com</a>.</p></details>
+  </div>
+  <table class="specs">
+    <tr><td>System</td><td>Windows 10 or 11, 64-bit</td></tr>
+    <tr><td>Memory</td><td>8 GB RAM (16 GB recommended for long videos)</td></tr>
+    <tr><td>Disk</td><td>About 1 GB free, plus space for your takes and exports</td></tr>
+    <tr><td>Internet</td><td>Only for the optional AI Director and voices</td></tr>
+    <tr><td>Download</td><td>Installer or portable zip</td></tr>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <div class="wish" style="--wish-img:url('../trailer-cutter/media/hero.webp')">
+    <h2 class="big" style="margin:0">Your trailer, on the beat.</h2>
+    <p>One-time purchase. Secure checkout and download through itch.io.</p>
+    <div class="cta">
+      <a class="btn btn-steam buy-button" href="https://ragerun.itch.io/trailer-cutter" target="_blank" rel="noopener">Buy now: $19.99</a>
+      <a class="btn btn-ghost" href="https://discord.gg/kj8D8kwttZ" target="_blank" rel="noopener">Join the Discord</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 RageRun Games · Trailer Cutter
+    <div class="legal">The licence, privacy notes and third-party notices come with the app (? &gt; Licence).<br>
+    Steam, Epic Games, Unity, Apple, YouTube, TikTok, X, Discord, Anthropic, Claude, OpenAI, ChatGPT, Codex and ElevenLabs are trademarks of their owners. This tool isn't made by or affiliated with them.</div></div>
+  <div class="links">
+    <a href="../index.html">All our tools and games</a>
+    <a href="https://discord.gg/kj8D8kwttZ" target="_blank" rel="noopener">Discord</a>
+    <a href="mailto:support@ragerungames.com">support@ragerungames.com</a>
+  </div>
+</div></footer>
+<script src="../assets/site.js"></script>
+<script>
+  // Buy buttons: itch.io's own buy pop-up (itch.io takes the payment and hosts the download).
+  // Without JavaScript, or before the itch.io page is public, the buttons are plain links to the itch.io page.
+  var ITCH_USER = "ragerun", ITCH_GAME = "trailer-cutter";
+  (function () {
+    var s = document.createElement("script");
+    s.src = "https://static.itch.io/api.js";
+    s.onload = function () {
+      if (!window.Itch || !Itch.attachBuyButton) return;
+      document.querySelectorAll(".buy-button").forEach(function (b) {
+        try { Itch.attachBuyButton(b, { user: ITCH_USER, game: ITCH_GAME }); } catch (e) {}
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</body>
+</html>
