@@ -50,6 +50,11 @@ window.RR_CATALOG = {
       tags: ["Bike Creator", "Park Builder"], price: 24.99, sale: { price: 12.49 },
       launch: null /* set to the publish date, e.g. "2026-11-26", plus id below */, cat: "ground", creator: false, id: null, img: null, demo: "demos/bmx-trick/", icon: "bike" },
 
+    { slug: "silly-car", name: "Silly Car Physics Controller: Jelly Cars, Stunts & Car Creator", short: "Silly Car Physics Controller",
+      blurb: "Jelly cars, a driver who flies out, stunts and a Car Creator.",
+      tags: ["Car Creator", "Stunt Park Builder"], price: 34.99,
+      launch: "2026-12-01", cat: "ground", creator: true, id: 422436, img: 5, demo: "demos/silly-car/", icon: "flycar" },
+
       { slug: "ultimate-swing", name: "Ultimate Swing Controller: Rope Swinging, Grapple & Ragdoll", short: "Ultimate Swing Controller",
       blurb: "Physics-driven rope swinging, two-hand grappling and active ragdoll action in 3D, 2.5D and 2D.",
       tags: ["Rope Swinging", "Active Ragdoll", "Level Creator"], price: 34.99, sale: { price: 17.49, ends: "2026-12-10" },
