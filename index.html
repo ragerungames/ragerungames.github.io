@@ -213,6 +213,8 @@ section { padding-block: 56px; }
 .buy:hover { background: var(--orange); color: #fff; }
 .demo { background: #e8541f; color: #fff; box-shadow: 0 4px 14px rgba(232, 84, 31, 0.35); }
 .demo:hover { background: #c94312; }
+.itch { background: #fa5c5c; color: #fff; box-shadow: 0 4px 14px rgba(250, 92, 92, 0.35); }
+.itch:hover { background: #e04545; }
 .demo.demo-off, .demo.demo-off:hover { background: #e8541f; opacity: .38; box-shadow: none; cursor: default; pointer-events: none; }
 .demo::before { content: "\25B6"; font-size: 11px; margin-right: 7px; position: relative; top: -1px; }
 .empty { padding: 40px; text-align: center; color: var(--muted); border: 1.5px dashed var(--line); border-radius: var(--r); }
@@ -681,6 +683,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
         ? `<div class="card-art has-img">${badges}<img src="${imgSrc(a)}" data-local="${a.local || ""}" data-icon="${a.icon}" alt="${esc(a.short)} cover image" width="420" height="280" loading="lazy"></div>`
         : `<div class="card-art">${badges}${ICONS[a.icon] || ""}</div>`;
       const demo = a.demo ? `<a class="demo" href="${a.demo}" target="_blank" rel="noopener">Play demo<span class="vc" data-slug="${a.demo.split("/")[1]}"></span></a>` : "";
+      const itch = a.itch ? `<a class="itch" href="${a.itch}" target="_blank" rel="noopener" data-track="itch-${a.slug}">${esc(a.itchLabel || "itch.io version")}</a>` : "";
       return `<article class="card" data-cat="${a.cat}">
         ${art}
         <div class="card-body">
@@ -689,7 +692,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
           <div class="meta">${isNew(a) ? '<span class="m-new">NEW</span>' : ""}${a.tags.slice(0, 2).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
           ${priceHtml(a, s)}
           <div class="card-actions">
-            <a class="buy" href="${href}" target="_blank" rel="noopener sponsored" data-track="store-${a.slug}">Asset Store<span class="vc" data-key="store-${a.slug}"></span></a>${demo}
+            <a class="buy" href="${href}" target="_blank" rel="noopener sponsored" data-track="store-${a.slug}">${esc(a.storeLabel || "Asset Store")}<span class="vc" data-key="store-${a.slug}"></span></a>${demo}${itch}
           </div>
         </div>
       </article>`;
