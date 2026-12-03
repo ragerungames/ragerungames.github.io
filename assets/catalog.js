@@ -58,8 +58,8 @@ window.RR_CATALOG = {
   assets: [
     { slug: "shorts-maker", name: "Shorts Maker for Unity: Record, Cut & Export Vertical Videos in the Editor", short: "Shorts Maker for Unity",
       blurb: "Record your game, cut vertical Shorts and export them, all inside Unity.",
-      tags: ["Video Editor", "Vertical Shorts"], price: 34.99, sale: { price: 17.49 },
-      launch: "2026-12-04" /* set to the real publish date */, cat: "action", creator: true, id: null /* add the package number once live */, img: 1, demo: null, icon: "ball",
+      tags: ["Video Editor", "Shorts"], price: 34.99, sale: { price: 17.49 },
+      launch: "2026-12-04" /* set to the real publish date */, cat: "action", creator: true, id: 433398, img: 1, demo: null, icon: "ball",
       storeLabel: "Unity version", itch: "https://ragerun.itch.io/vertical-shorts-editor", itchLabel: "itch.io version" },
 
     { slug: "tetherforge", name: "TetherForge: Tether Beam & Telekinesis Creator", short: "TetherForge",
