@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RageRun Canvas – store images, capsules and key art for your game | RageRun Games</title>
+<meta name="description" content="A Windows app for your game's store images, Steam capsules, thumbnails and key art in every platform size: layout ideas, picture effects, text effects and export checks. Runs on your own PC. $9.99.">
+<meta property="og:title" content="RageRun Canvas">
+<meta property="og:description" content="Store images, capsules, thumbnails and key art for your game, in every platform size. Windows, runs on your PC.">
+<meta property="og:image" content="https://ragerungames.com/canvas/media/card.webp">
+<meta name="theme-color" content="#10131c">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  /* RageRun Canvas: dark navy panels, sky-blue accent */
+  .theme-vse { --bg: #0f1722; --bg2: #162132; --card: #1c2a3f; --ink: #ecf0f6; --muted: #9aa8bd; --accent: #5ec4ff; --accent-ink: #04182a; --accent2: #ffc83d; --line: rgba(255,255,255,.10); }
+  .theme-vse .eyebrow { color: var(--accent2); }
+  .theme-vse .hero-bg { filter: blur(3px) brightness(.45); background-color: #0f1722; }
+  .sale { display: inline-block; background: var(--accent2); color: #1a1500; font: 700 14px var(--head); padding: 4px 12px; border-radius: 999px; margin-left: 10px; vertical-align: middle; }
+  .price { font: 700 15px var(--head); color: var(--muted); margin-top: 12px; }
+  .price b { color: var(--ink); font-size: 22px; margin-right: 6px; }
+  .trailer-video { border: 0; } .trailer-video { width: 100%; aspect-ratio: 16/9; border-radius: var(--radius); background: #000; box-shadow: 0 24px 60px rgba(0,0,0,.35); margin-top: 30px; display: block; }
+  .rows.side img.loop { aspect-ratio: 16/9; height: auto; object-fit: contain; background: #000; }
+  .theme-vse .wish::after { background: linear-gradient(180deg, rgba(10,10,16,.78), rgba(10,10,16,.9)); }
+  .faq { max-width: 820px; margin: 30px auto 0; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin: 10px 0; }
+  .faq summary { cursor: pointer; font: 700 18px var(--head); }
+  .faq p { color: var(--muted); margin: 10px 0 0; }
+  .specs { max-width: 820px; margin: 26px auto 0; border-collapse: collapse; width: 100%; }
+  .specs td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .specs td:first-child { color: var(--muted); width: 32%; font-weight: 700; }
+  .legal { font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body class="theme-vse">
+<header class="bar"><div class="wrap">
+  <a class="brand" href="../index.html"><b>RR</b>RageRun Games</a>
+  <nav><a href="#trailer">Trailer</a><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#faq">FAQ</a></nav>
+  <a class="btn btn-steam buy-button" href="https://ragerun.itch.io/canvas" target="_blank" rel="noopener">Buy $9.99</a>
+</div></header>
+
+<main>
+<section class="hero" aria-label="RageRun Canvas">
+  <div class="hero-bg" style="background-image:url('media/hero.webp')"></div>
+  <div class="hero-inner">
+    <h1 style="font-family:var(--head);font-size:clamp(40px,7vw,78px);line-height:1;margin:0">RageRun Canvas</h1>
+    <div class="hero-copy"><p class="tagline">Every store image for your game, from one design.</p>
+    <p class="sub">A Windows app for store capsules, key art, thumbnails and social cards. Start from a layout idea, drop in your screenshots and your game's name, add filters, page looks and game-style text, then export every platform size at once, checked against each store's rules. It runs on your own PC.</p></div>
+    <div class="cta">
+      <a class="btn btn-steam buy-button" href="https://ragerun.itch.io/canvas" target="_blank" rel="noopener">Buy now: $9.99</a>
+      <a class="btn btn-ghost" href="#trailer">Watch the trailer</a>
+    </div>
+    <div class="facts"><span>Windows 10 and 11</span><span>Steam, Epic, Xbox, PlayStation, Switch, GOG, itch.io, mobile, social</span><span>Runs on your PC</span><span>No account, no upload</span><span>Free 1.x updates</span></div>
+  </div>
+</section>
+
+<section id="trailer"><div class="wrap center">
+  <span class="eyebrow">Trailer</span>
+  <h2 class="big">From screenshots to a full store set</h2>
+  <iframe class="trailer-video" src="https://www.youtube-nocookie.com/embed/D3fbeAFd4W0?rel=0" title="RageRun Canvas trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+  <p class="legal" style="margin-top:10px"><a href="https://youtu.be/D3fbeAFd4W0" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="center"><span class="eyebrow">How it works</span><h2 class="big">Pick a layout. Make it yours. Export every size.</h2><p class="lead">Made for indie developers who need store art, capsules and thumbnails without learning a full design suite.</p></div>
+  <div class="rows side">
+    <div class="row">
+      <div class="text"><h3>Layout ideas, drawn from your own game</h3><p>Open Inspiration and browse 26 ready layouts: big logo over a hero, versus split, a character breaking out of the frame, sunburst with a corner badge, photo collage, neon night and more. Every preview uses your own pictures and title, and one click lays out the page. Ctrl+Z goes back, so click through as many as you like.</p></div>
+      <img class="loop" src="media/ss_01_layout_ideas.webp" alt="The Inspiration panel with layout ideas beside a sunburst capsule" width="1920" height="1080">
+    </div>
+    <div class="row">
+      <div class="text"><h3>Filters, picture effects and cut-outs that pop</h3><p>One-click filters (Punchy, Warm, Noir, Neon, Old photo and more) and an effect stack you can reorder: duotone, gradient map, bloom, vignette, grain, motion and zoom blur, glitch, comic ink and halftone. Cut-out characters get sticker outlines, outer glow, rim light, long shadows and a pop-out frame.</p></div>
+      <img class="loop" src="media/ss_03_effects.webp" alt="A character with a sticker outline and outer glow, and the Effects stack" width="1920" height="1080">
+    </div>
+    <div class="row">
+      <div class="text"><h3>Splits, speed lines and collages</h3><p>Versus and before / after splits with angled, zig-zag, lightning, neon or hazard-tape dividers. Speed lines, sunbursts, stripes, halftone dots, confetti and scanlines, drawn in the app at any size. Photo collages with polaroid, tape, torn-paper or sticker frames that arrange and shuffle themselves.</p></div>
+      <img class="loop" src="media/ss_04_versus_split.webp" alt="A versus split with a lightning divider and a VS badge" width="1920" height="1080">
+    </div>
+    <div class="row">
+      <div class="text"><h3>Text that looks like a game logo</h3><p>59 one-click looks, plus outlines, 3D edges, gradients and textures. Bend titles into an arch, wave or perspective, set text around a circle, fill letters with a picture, add long and stacked shadows, worn print and a hand-made wobble, or press Make it a sticker.</p></div>
+      <img class="loop" src="media/ss_07_text.webp" alt="An arched title with a long shadow and the Bend panel" width="1920" height="1080">
+    </div>
+  </div>
+</div></section>
+
+<section id="features" class="band"><div class="wrap">
+  <div class="center"><span class="eyebrow">Features</span><h2 class="big">What's in the box</h2></div>
+  <ul class="feats">
+    <li>Layout ideas: 26 one-click layouts drawn from your own pictures and title</li>
+    <li>Your own reference folder: view big, compare side by side, pin one see-through over the canvas, and Make it like this suggests matching layouts</li>
+    <li>Filters and a reorderable picture-effect stack, plus cut-out effects and a pop-out frame</li>
+    <li>Page looks: colour-grade the whole image in one click, keep your logo out of it, hold to compare</li>
+    <li>Split pictures, overlays (speed lines, rays, stripes, halftone, confetti, scanlines) and photo collages</li>
+    <li>Picture grids, mosaics, magazine pages, film strips, diagonal strips and hexagon grids</li>
+    <li>59 text looks, warps, text on a path, picture inside letters, knockout text and sticker text</li>
+    <li>Steam capsules in all nine sizes, plus Epic, Xbox, PlayStation, Switch, GOG, itch.io, mobile stores, YouTube and social sizes as tabs of one design</li>
+    <li>New product set: a whole set of store images and key art from your name, features and screenshots</li>
+    <li>Export checks for covered corners, cut-off layers, tiny text and each store's rules, then export every size at once</li>
+    <li>Brand kits, templates, open-licence fonts and a built-in Google Fonts browser</li>
+    <li>Optional Director: describe a design in plain words and it builds it with every tool above</li>
+  </ul>
+</div></section>
+
+<section id="screenshots"><div class="wrap">
+  <div class="center"><span class="eyebrow">Screenshots</span><h2 class="big">A closer look</h2></div>
+  <div class="gallery">
+    <button data-full="media/ss_01_layout_ideas.webp" aria-label="Open screenshot: Layout ideas"><img src="media/ss_01_layout_ideas_t.webp" alt="Layout ideas" width="640" height="360"></button>
+    <button data-full="media/ss_02_references.webp" aria-label="Open screenshot: My references"><img src="media/ss_02_references_t.webp" alt="My references and Make it like this" width="640" height="360"></button>
+    <button data-full="media/ss_03_effects.webp" aria-label="Open screenshot: Picture effects"><img src="media/ss_03_effects_t.webp" alt="Filters and picture effects" width="640" height="360"></button>
+    <button data-full="media/ss_04_versus_split.webp" aria-label="Open screenshot: Versus split"><img src="media/ss_04_versus_split_t.webp" alt="Versus split" width="640" height="360"></button>
+    <button data-full="media/ss_05_overlays.webp" aria-label="Open screenshot: Speed lines and rays"><img src="media/ss_05_overlays_t.webp" alt="Speed lines and rays" width="640" height="360"></button>
+    <button data-full="media/ss_06_collage.webp" aria-label="Open screenshot: Photo collage"><img src="media/ss_06_collage_t.webp" alt="Photo collage" width="640" height="360"></button>
+    <button data-full="media/ss_07_text.webp" aria-label="Open screenshot: Text looks"><img src="media/ss_07_text_t.webp" alt="Bent title and text looks" width="640" height="360"></button>
+    <button data-full="media/ss_08_page_looks.webp" aria-label="Open screenshot: Page looks"><img src="media/ss_08_page_looks_t.webp" alt="Page looks" width="640" height="360"></button>
+  </div>
+</div></section>
+
+<section id="faq" class="band"><div class="wrap">
+  <div class="center"><span class="eyebrow">Good to know</span><h2 class="big">Questions</h2></div>
+  <div class="faq">
+    <details><summary>Is it a photo editor?</summary><p>No. It's built for store images and marketing art: layouts, effects, text and every platform size. There is no painting, retouching or picture generation.</p></details>
+    <details><summary>Does it upload my pictures?</summary><p>No. Canvas runs on your PC with no account, ads or tracking. It only goes online if you open the Google Fonts window or use the optional Director. You drag the finished files into your store yourself.</p></details>
+    <details><summary>Do I need the Director?</summary><p>No, it's optional. It works through your own Claude Code sign-in and plan; the editor works fully without it.</p></details>
+    <details><summary>"Windows protected your PC"?</summary><p>The app is new and not code-signed yet, so SmartScreen may warn you the first time. Click <em>More info</em>, then <em>Run anyway</em>. It installs for your user only, no admin rights needed. Unsure? Email us before you run it.</p></details>
+    <details><summary>Can I use the images commercially?</summary><p>Yes. The images you make are yours. One purchase is for one person, on the computers they use.</p></details>
+    <details><summary>How do I get it after buying?</summary><p>itch.io handles the payment and emails you a download link. It's also in your itch.io library, with every 1.x update.</p></details>
+    <details><summary>Refunds?</summary><p>Within 14 days, no questions asked. Email <a href="mailto:support@ragerungames.com">support@ragerungames.com</a>.</p></details>
+  </div>
+  <table class="specs">
+    <tr><td>System</td><td>Windows 10 or 11, 64-bit</td></tr>
+    <tr><td>Memory</td><td>8 GB RAM</td></tr>
+    <tr><td>Internet</td><td>Only for the Google Fonts browser and the optional Director</td></tr>
+    <tr><td>Download</td><td>Installer, per-user (no admin rights)</td></tr>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <div class="wish" style="--wish-img:url('../canvas/media/hero.webp')">
+    <h2 class="big" style="margin:0">Every store image, in minutes.</h2>
+    <p>One-time purchase. Secure checkout and download through itch.io.</p>
+    <div class="cta">
+      <a class="btn btn-steam buy-button" href="https://ragerun.itch.io/canvas" target="_blank" rel="noopener">Buy now: $9.99</a>
+      <a class="btn btn-ghost" href="https://discord.gg/kj8D8kwttZ" target="_blank" rel="noopener">Join the Discord</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 RageRun Games · RageRun Canvas
+    <div class="legal">The licence and privacy notes come with the app.<br>
+    Steam, Epic Games, Xbox, PlayStation, Nintendo Switch, GOG, itch.io, YouTube, X, Discord, Google Fonts, Claude, Claude Code and Anthropic are trademarks of their owners. This tool isn't made by or affiliated with them.</div></div>
+  <div class="links">
+    <a href="../index.html">All our tools and games</a>
+    <a href="https://discord.gg/kj8D8kwttZ" target="_blank" rel="noopener">Discord</a>
+    <a href="mailto:support@ragerungames.com">support@ragerungames.com</a>
+  </div>
+</div></footer>
+<script src="../assets/site.js"></script>
+<script>
+  // Buy buttons: itch.io's own buy pop-up (itch.io takes the payment and hosts the download).
+  // Without JavaScript, or before the itch.io page is public, the buttons are plain links to the itch.io page.
+  var ITCH_USER = "ragerun", ITCH_GAME = "canvas";
+  (function () {
+    var s = document.createElement("script");
+    s.src = "https://static.itch.io/api.js";
+    s.onload = function () {
+      if (!window.Itch || !Itch.attachBuyButton) return;
+      document.querySelectorAll(".buy-button").forEach(function (b) {
+        try { Itch.attachBuyButton(b, { user: ITCH_USER, game: ITCH_GAME }); } catch (e) {}
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</body>
+</html>
