@@ -63,7 +63,7 @@ window.RR_CATALOG = {
   assets: [
     { slug: "shorts-maker", name: "Shorts Maker for Unity: Record, Cut & Export Vertical Videos in the Editor", short: "Shorts Maker for Unity",
       blurb: "Record your game, cut vertical Shorts and export them, all inside Unity.",
-      tags: ["Video Editor", "Shorts"], price: 34.99, sale: { price: 17.49 },
+      tags: ["Video Editor", "Shorts"], price: 19.99, sale: { price: 9.99 },
       launch: "2026-12-04" /* set to the real publish date */, cat: "action", creator: true, id: 433398, img: 1, demo: null, icon: "ball",
       storeLabel: "Unity Asset", itch: "https://ragerun.itch.io/vertical-shorts-editor", itchLabel: "Windows App (itch.io)",
       platforms: ["unity", "windows"] },
