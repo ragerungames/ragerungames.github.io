@@ -21,6 +21,11 @@
    local     optional fallback image URL
    demo      web demo folder, e.g. "demos/pro-skate/" (null = no demo button)
    icon      drawn icon used when there is no image
+   engine    "unreal" for Fab assets (default Unity). Unreal cards use fab (link) instead of id, and price: null shows "Price on Fab".
+   platforms optional badge list on the card art, e.g. ["unity", "windows"] (default: the engine)
+   priceNote optional small text after the price (e.g. Fab licence prices)
+   docs      optional docs / Quick Start page link (button), docsLabel for its text
+   storeLabel / itch / itchLabel  optional: store button text, and a second button to the itch.io version
 
    FEATURED: the strip under the header. A launch is featured for its first 7 days automatically.
    Otherwise the newest asset on sale; hidden when nothing is on sale. Test any date with ?today=2026-11-26. */
@@ -60,7 +65,14 @@ window.RR_CATALOG = {
       blurb: "Record your game, cut vertical Shorts and export them, all inside Unity.",
       tags: ["Video Editor", "Shorts"], price: 34.99, sale: { price: 17.49 },
       launch: "2026-12-04" /* set to the real publish date */, cat: "action", creator: true, id: 433398, img: 1, demo: null, icon: "ball",
-      storeLabel: "Unity version", itch: "https://ragerun.itch.io/vertical-shorts-editor", itchLabel: "itch.io version" },
+      storeLabel: "Unity Asset", itch: "https://ragerun.itch.io/vertical-shorts-editor", itchLabel: "Windows App (itch.io)",
+      platforms: ["unity", "windows"] },
+
+    { slug: "drone-flight-unreal", name: "Drone Flight Controller Pro: Realistic Physics & Creator (Unreal Engine)", short: "Drone Flight Controller Pro",
+      blurb: "Real multirotor drone physics and a Drone Creator for Unreal Engine 5.",
+      tags: ["Drone Creator", "UE 5.8"], price: 29.99, priceNote: "Personal · Pro $59.99" /* Fab licences */,
+      released: "2026-12-04", engine: "unreal", fab: "https://www.fab.com/listings/ef2e34fd-c2e0-4b91-b392-5416dc8df480",
+      cat: "flight", creator: true, img: 1, demo: "demos/drone-flight-pro/" /* same demo as the Unity version */, docs: "unreal/drone-flight-controller/", icon: "drone" },
 
     { slug: "tetherforge", name: "TetherForge: Tether Beam & Telekinesis Creator", short: "TetherForge",
       blurb: "Latch a springy beam: lift, throw, link, whip and vacuum anything.",
@@ -78,7 +90,7 @@ window.RR_CATALOG = {
       launch: "2026-12-01", cat: "ground", creator: true, id: 422436, img: 5, demo: "demos/silly-car/", icon: "flycar" },
 
       { slug: "ultimate-swing", name: "Ultimate Swing Controller: Rope Swinging, Grapple & Ragdoll", short: "Ultimate Swing Controller",
-      blurb: "Physics-driven rope swinging, two-hand grappling and active ragdoll action in 3D, 2.5D and 2D.",
+      blurb: "Rope swinging, two-hand grapple and active ragdoll, in 3D and 2D.",
       tags: ["Rope Swinging", "Ragdoll"], price: 34.99, sale: { price: 17.49, ends: "2026-12-10" },
       released: "2026-11-26", cat: "action", creator: true, id: 419686, img: 1, demo: "demos/ultimate-swing/", icon: "ball" },
 

@@ -307,6 +307,14 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
 .price .off { font-family: var(--f-mono); font-size: 11px; font-weight: 600; color: #fff; background: var(--good); padding: 3px 7px; border-radius: 6px; align-self: center; white-space: nowrap; }
 .meta .m-new { background: var(--orange); border-color: var(--orange); color: #fff; font-weight: 600; }
 .grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.eng { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; gap: 5px; pointer-events: none; }
+.eng span { font-family: var(--f-mono); font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 6px; color: #fff; background: rgba(10, 12, 24, .82); border: 1px solid rgba(255, 255, 255, .28); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.eng .e-unreal { background: rgba(10, 12, 24, .9); border-color: #7dd3fc; color: #e0f2fe; }
+.eng .e-windows { border-color: #fbbf24; color: #fef3c7; }
+.docs { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.docs:hover { border-color: var(--ink); }
+.price .note { font-size: 12.5px; color: var(--muted); }
+.price .ask { font-size: 15px; font-weight: 600; color: var(--muted); }
 .chip-sep { width: 1px; align-self: stretch; background: var(--line); margin: 4px 2px; }
 .feat { border-bottom: 1px solid var(--line); background: linear-gradient(90deg, var(--orange-soft), var(--surface) 70%); }
 .feat .wrap { display: flex; align-items: center; gap: 18px; padding-block: 12px; flex-wrap: wrap; }
@@ -351,15 +359,15 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
   <div class="hero">
     <div class="wrap">
       <div>
-        <div class="eyebrow">Unity Asset Store publisher</div>
+        <div class="eyebrow">Unity &amp; Unreal asset publisher</div>
         <h1>Physics assets that <em>feel</em> fun.</h1>
-        <p class="lede">RageRun Games builds drop-in Unity assets, from controllers to creators and game kits, for skateboards, drones, paper planes, roller skates, unicycles and wobbly balance acts. Each one comes with demo scenes, full C# source and settings an artist can tune without opening a script.</p>
+        <p class="lede">RageRun Games builds drop-in Unity and Unreal Engine assets, from controllers to creators and game kits, for skateboards, drones, paper planes, roller skates, unicycles and wobbly balance acts. Each one comes with demo scenes, full C# source and settings an artist can tune without opening a script.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#controllers">Browse assets</a>
           <a class="btn" id="hero-store" href="#" target="_blank" rel="noopener sponsored">Publisher page</a>
         </div>
         <div class="stats">
-          <div class="stat"><b id="st-live">0</b><span>assets on the store</span></div>
+          <div class="stat"><b id="st-live">0</b><span>assets on the stores</span></div>
           <div class="stat" id="st-demos-wrap"><b id="st-demos">0</b><span>playable web demos</span></div>
           <div class="stat" id="st-tools-wrap"><b id="st-tools">0</b><span id="st-tools-l">creator tools</span></div>
           <div class="stat" id="st-games-wrap"><b id="st-games">0</b><span id="st-games-l">Steam games</span></div>
@@ -385,7 +393,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
           <div class="eyebrow">Portfolio</div>
           <h2>Every asset, in one place</h2>
         </div>
-        <p>Every asset listed here is live on the Unity Asset Store. Filter by type, find what is on sale, or try a web demo first.</p>
+        <p>Every asset listed here is live on the Unity Asset Store or Fab (Unreal Engine). Filter by engine or type, find what is on sale, or try a web demo first.</p>
       </div>
       <div class="toolbar">
         <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
@@ -515,7 +523,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
 <footer>
   <div class="wrap">
     <p>&copy; 2026 RageRun Games. Asset Store links on this page are affiliate links: buying through them supports the studio at no extra cost to you.</p>
-    <p>Unity and the Unity Asset Store are trademarks of Unity Technologies.</p>
+    <p>Unity and the Unity Asset Store are trademarks of Unity Technologies. Unreal Engine and Fab are trademarks of Epic Games.</p>
     <p class="visits" id="visits" hidden></p>
   </div>
 </footer>
@@ -599,11 +607,18 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
   const leftText = (n) => n === 0 ? "last day" : n === 1 ? "1 day left" : n + " days left";
   const money = (n) => "$" + Number(n).toFixed(2);
   const imgSrc = (a) => a.img ? "card-" + a.slug + ".webp?v=" + a.img : "";
-  const hrefOf = (a) => a.id ? pkg(a.id) : storeUrl;
+  const engineOf = (a) => a.engine === "unreal" ? "unreal" : "unity";
+  const hrefOf = (a) => engineOf(a) === "unreal" ? (a.fab || "https://www.fab.com/") : a.id ? pkg(a.id) : storeUrl;
+  const storeName = (a) => engineOf(a) === "unreal" ? "Fab" : "Asset Store";
+  const ENG = { unity: "Unity", unreal: "Unreal", windows: "Windows" };
+  const engHtml = (a) => `<div class="eng">${(a.platforms || [engineOf(a)]).map((p) => `<span class="e-${p}">${ENG[p] || esc(p)}</span>`).join("")}</div>`;
+  const daysOld = (a) => Math.round((T - parseDay(a.released)) / DAY);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const priceHtml = (a, s) => s
+  const priceHtml = (a, s) => a.price == null
+    ? `<div class="price"><span class="ask">Price on ${storeName(a)}</span></div>`
+    : s
     ? `<div class="price"><b>${money(s.price)}</b><s>${money(a.price)}</s><span class="off">-${s.pct}% &middot; ${leftText(s.left)}</span></div>`
-    : `<div class="price"><b>${money(a.price)}</b></div>`;
+    : `<div class="price"><b>${money(a.price)}</b>${a.priceNote ? `<span class="note">${esc(a.priceNote)}</span>` : ""}</div>`;
 
   ["nav-store", "hero-store", "contact-store"].forEach((id) => { document.getElementById(id).href = storeUrl; });
 
@@ -630,7 +645,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
         <p>${esc(a.blurb)}</p>
       </div>
       <div class="feat-buy">${priceHtml(a, s)}
-        <a class="btn btn-primary" href="${href}" target="_blank" rel="noopener sponsored" data-track="featured-${a.slug}">Get it on the Asset Store</a>
+        <a class="btn btn-primary" href="${href}" target="_blank" rel="noopener sponsored" data-track="featured-${a.slug}">Get it on ${storeName(a)}</a>
         ${a.demo ? `<a class="btn" href="${a.demo}" target="_blank" rel="noopener">&#9654; Play demo</a>` : ""}
       </div></div>`;
     feat.hidden = false;
@@ -639,9 +654,12 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
   /* ---------- Filters ---------- */
   const FILTERS = [
     { key: "all", label: "All", test: () => true },
-    { key: "newest", label: "Newest", test: () => true, sort: true, noCount: true },
+    { key: "newest", label: "Newest", test: (a) => daysOld(a) <= 30, sort: true },
     { key: "sale", label: "On sale", test: (a) => !!saleOf(a) },
     { key: "creator", label: "Editors & Creators", test: (a) => !!a.creator },
+    { sep: true },
+    { key: "unity", label: "Unity", test: (a) => engineOf(a) === "unity" },
+    { key: "unreal", label: "Unreal", test: (a) => engineOf(a) === "unreal" },
     { sep: true },
     { key: "ground", label: "Ground & boards", test: (a) => a.cat === "ground" },
     { key: "flight", label: "Flight", test: (a) => a.cat === "flight" },
@@ -673,16 +691,17 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
   const grid = document.getElementById("grid");
   function renderGrid() {
     const f = byKey(filter), q = query.trim().toLowerCase();
-    let list = ASSETS.filter((a) => f.test(a) && (!q || (a.name + " " + a.blurb + " " + a.tags.join(" ")).toLowerCase().includes(q)));
-    if (f.sort) list = list.slice().sort((x, y) => y.released.localeCompare(x.released));
+    let list = ASSETS.filter((a) => f.test(a) && (!q || (a.name + " " + a.blurb + " " + a.tags.join(" ") + " " + (a.platforms || [engineOf(a)]).join(" ") + (engineOf(a) === "unreal" ? " unreal engine ue5 fab" : " unity")).toLowerCase().includes(q)));
+    list = list.slice().sort((x, y) => y.released.localeCompare(x.released));
     if (!list.length) { grid.innerHTML = `<div class="empty">${q ? `No assets match “${esc(query)}”.` : "Nothing here right now."} Try another word or clear the filter.</div>`; return; }
     grid.innerHTML = list.map((a) => {
       const s = saleOf(a), href = hrefOf(a);
-      const badges = "";
+      const badges = engHtml(a);
       const art = a.img
         ? `<div class="card-art has-img">${badges}<img src="${imgSrc(a)}" data-local="${a.local || ""}" data-icon="${a.icon}" alt="${esc(a.short)} cover image" width="420" height="280" loading="lazy"></div>`
         : `<div class="card-art">${badges}${ICONS[a.icon] || ""}</div>`;
       const demo = a.demo ? `<a class="demo" href="${a.demo}" target="_blank" rel="noopener">Play demo<span class="vc" data-slug="${a.demo.split("/")[1]}"></span></a>` : "";
+      const docs = a.docs ? `<a class="docs" href="${a.docs}" target="_blank" rel="noopener" data-track="docs-${a.slug}">${esc(a.docsLabel || "Quick Start")}</a>` : "";
       const itch = a.itch ? `<a class="itch" href="${a.itch}" target="_blank" rel="noopener" data-track="itch-${a.slug}">${esc(a.itchLabel || "itch.io version")}</a>` : "";
       return `<article class="card" data-cat="${a.cat}">
         ${art}
@@ -692,7 +711,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
           <div class="meta">${isNew(a) ? '<span class="m-new">NEW</span>' : ""}${a.tags.slice(0, 2).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
           ${priceHtml(a, s)}
           <div class="card-actions">
-            <a class="buy" href="${href}" target="_blank" rel="noopener sponsored" data-track="store-${a.slug}">${esc(a.storeLabel || "Asset Store")}<span class="vc" data-key="store-${a.slug}"></span></a>${demo}${itch}
+            <a class="buy" href="${href}" target="_blank" rel="noopener sponsored" data-track="store-${a.slug}">${esc(a.storeLabel || (engineOf(a) === "unreal" ? "Get it on Fab" : "Asset Store"))}<span class="vc" data-key="store-${a.slug}"></span></a>${demo}${docs}${itch}
           </div>
         </div>
       </article>`;
@@ -725,7 +744,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
     document.getElementById("st-games").textContent = nGames;
     document.getElementById("st-games-l").textContent = nGames === 1 ? "Steam game" : "Steam games";
     document.getElementById("st-games-wrap").hidden = nGames === 0;
-    window.RR_DEMOS = ASSETS.filter((a) => a.demo).map((a) => a.demo.split("/")[1]);
+    window.RR_DEMOS = [...new Set(ASSETS.filter((a) => a.demo).map((a) => a.demo.split("/")[1]))];
     document.getElementById("st-live").textContent = ASSETS.length;
     document.getElementById("st-demos").textContent = window.RR_DEMOS.length;
     document.getElementById("st-demos-wrap").hidden = window.RR_DEMOS.length === 0;
