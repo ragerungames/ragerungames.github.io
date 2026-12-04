@@ -315,6 +315,46 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
 .docs:hover { border-color: var(--ink); }
 .price .note { font-size: 12.5px; color: var(--muted); }
 .price .ask { font-size: 15px; font-weight: 600; color: var(--muted); }
+/* ---- Featured carousel + labelled store pills (5 Dec 2026) ---- */
+#showcase { padding-block: 44px 40px; }
+.sc { position: relative; }
+.sc-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding-bottom: 4px; }
+.sc-track::-webkit-scrollbar { display: none; }
+.sc-slide { flex: 0 0 88%; scroll-snap-align: center; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); background: var(--bg); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: opacity .3s; }
+.sc-slide:not(.on) { opacity: .55; }
+.sc-media { position: relative; aspect-ratio: 16 / 9; background: #0b0f1c; overflow: hidden; }
+.sc-media video, .sc-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sc-ctl { position: absolute; bottom: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; font: 600 13px var(--f-body); color: #fff; background: rgba(10, 12, 24, .78); border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 7px 12px; cursor: pointer; text-decoration: none; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.sc-ctl:hover { background: rgba(10, 12, 24, .92); }
+.sc-pause { left: 10px; width: 34px; height: 34px; padding: 0; justify-content: center; }
+.sc-trailer { right: 10px; }
+.sc-info { padding: 24px 24px 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sc-info h3 { font-family: var(--f-display); font-weight: 400; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.15; }
+.sc-info p { color: var(--muted); }
+.sc-info .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.sc-info .price { margin-top: 4px; padding: 0; }
+.sc-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+.sc-arrow { position: absolute; top: calc(50% - 22px); z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 20px; cursor: pointer; box-shadow: var(--shadow); display: grid; place-items: center; }
+.sc-arrow:hover { border-color: var(--ink); }
+.sc-prev { left: -14px; } .sc-next { right: -14px; }
+.sc-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.sc-dots button { width: 9px; height: 9px; border-radius: 99px; border: 0; padding: 0; background: var(--line); cursor: pointer; transition: width .25s, background .25s; }
+.sc-dots button[aria-current="true"] { width: 26px; background: var(--orange); }
+@media (max-width: 860px) {
+  .sc-slide { flex-basis: 94%; grid-template-columns: 1fr; }
+  .sc-arrow { display: none; }
+  .sc-info { padding: 16px 16px 18px; }
+}
+.find { display: flex; flex-wrap: wrap; gap: 8px; }
+.find a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px 7px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: border-color .15s, transform .15s; }
+.find a:hover { border-color: var(--orange); transform: translateY(-1px); }
+.find svg { width: 16px; height: 16px; flex: none; color: var(--orange); }
+.hero .find { margin-top: 16px; }
+.find-label { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); align-self: center; margin-right: 2px; }
+.foot-find { flex-basis: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-bottom: 18px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.foot-find .find { justify-content: center; }
+.foot-tag { font-family: var(--f-display); font-size: clamp(16px, 2vw, 20px); color: var(--ink); text-align: center; }
+.foot-tag em { font-style: normal; color: var(--orange); }
 .chip-sep { width: 1px; align-self: stretch; background: var(--line); margin: 4px 2px; }
 .feat { border-bottom: 1px solid var(--line); background: linear-gradient(90deg, var(--orange-soft), var(--surface) 70%); }
 .feat .wrap { display: flex; align-items: center; gap: 18px; padding-block: 12px; flex-wrap: wrap; }
@@ -366,6 +406,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
           <a class="btn btn-primary" href="#controllers">Browse assets</a>
           <a class="btn" id="hero-store" href="#" target="_blank" rel="noopener sponsored">Publisher page</a>
         </div>
+        <div class="find" aria-label="Where to find our assets"><span class="find-label">Find us on</span><a href="#" data-store="1" target="_blank" rel="noopener sponsored" data-track="find-assetstore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Unity Asset Store</a><a href="https://www.fab.com/sellers/RageRun%20Games" target="_blank" rel="noopener" data-track="find-fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Fab (Unreal)</a><a href="https://ragerun.itch.io/" target="_blank" rel="noopener" data-track="find-itch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".8" fill="currentColor"/><circle cx="18" cy="13.5" r=".8" fill="currentColor"/></svg>itch.io</a></div>
         <div class="stats">
           <div class="stat"><b id="st-live">0</b><span>assets on the stores</span></div>
           <div class="stat" id="st-demos-wrap"><b id="st-demos">0</b><span>playable web demos</span></div>
@@ -385,6 +426,24 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
       </figure>
     </div>
   </div>
+
+  <section id="showcase" class="band" aria-label="Featured assets" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Spotlight</div>
+          <h2>Featured assets</h2>
+        </div>
+        <p>Our newest releases in motion. Hover to pause, use the arrows to browse, or jump straight to a demo.</p>
+      </div>
+      <div class="sc">
+        <button class="sc-arrow sc-prev" type="button" aria-label="Previous featured asset">&#8592;</button>
+        <div class="sc-track" id="sc-track"></div>
+        <button class="sc-arrow sc-next" type="button" aria-label="Next featured asset">&#8594;</button>
+      </div>
+      <div class="sc-dots" id="sc-dots" role="group" aria-label="Choose a featured asset"></div>
+    </div>
+  </section>
 
   <section id="controllers">
     <div class="wrap">
@@ -522,6 +581,10 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
 
 <footer>
   <div class="wrap">
+    <div class="foot-find">
+      <div class="foot-tag">Silly physics. <em>Serious tools.</em></div>
+      <nav class="find" aria-label="RageRun Games on stores and social"><a href="#" data-store="1" target="_blank" rel="noopener sponsored" data-track="find-assetstore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Unity Asset Store</a><a href="https://www.fab.com/sellers/RageRun%20Games" target="_blank" rel="noopener" data-track="find-fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Fab (Unreal)</a><a href="https://ragerun.itch.io/" target="_blank" rel="noopener" data-track="find-itch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".8" fill="currentColor"/><circle cx="18" cy="13.5" r=".8" fill="currentColor"/></svg>itch.io</a><a href="#games" data-track="find-steam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8.5l4 2-4 2z"/></svg>Steam games</a><a href="https://www.youtube.com/@ragerungames/videos" target="_blank" rel="noopener" data-track="find-youtube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</a><a href="https://discord.gg/kj8D8kwttZ" target="_blank" rel="noopener" data-track="find-discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 12h.01M12 12h.01M15 12h.01"/></svg>Discord</a><a href="https://www.tiktok.com/@ragerungames" target="_blank" rel="noopener" data-track="find-tiktok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>TikTok</a><a href="https://x.com/RagerunGames" target="_blank" rel="noopener" data-track="find-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg>X</a><a href="mailto:support@ragerungames.com" data-track="find-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a></nav>
+    </div>
     <p>&copy; 2026 RageRun Games. Asset Store links on this page are affiliate links: buying through them supports the studio at no extra cost to you.</p>
     <p>Unity and the Unity Asset Store are trademarks of Unity Technologies. Unreal Engine and Fab are trademarks of Epic Games.</p>
     <p class="visits" id="visits" hidden></p>
@@ -621,6 +684,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
     : `<div class="price"><b>${money(a.price)}</b>${a.priceNote ? `<span class="note">${esc(a.priceNote)}</span>` : ""}</div>`;
 
   ["nav-store", "hero-store", "contact-store"].forEach((id) => { document.getElementById(id).href = storeUrl; });
+  document.querySelectorAll("a[data-store]").forEach((el) => { el.href = storeUrl; });
 
   /* ---------- Featured strip ---------- */
   const feat = document.getElementById("feat");
@@ -649,6 +713,67 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
         ${a.demo ? `<a class="btn" href="${a.demo}" target="_blank" rel="noopener">&#9654; Play demo</a>` : ""}
       </div></div>`;
     feat.hidden = false;
+  }
+
+
+  /* ---------- Featured carousel (5 Dec 2026): CATALOG.showcase slugs, else the 5 newest ---------- */
+  function renderShowcase() {
+    const box = document.getElementById("showcase"), track = document.getElementById("sc-track"), dots = document.getElementById("sc-dots");
+    if (!box) return;
+    const bySlug = (k) => ASSETS.find((a) => a.slug === k);
+    let list = (CATALOG.showcase || []).map(bySlug).filter(Boolean);
+    if (!list.length) list = ASSETS.filter((a) => engineOf(a) === "unity").sort((x, y) => y.released.localeCompare(x.released)).slice(0, 5);
+    if (!list.length) { box.hidden = true; return; }
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.innerHTML = list.map((a, i) => {
+      const href = hrefOf(a), s = saleOf(a);
+      const poster = a.img ? imgSrc(a) : "";
+      const media = a.loop && !still
+        ? `<video muted loop playsinline preload="none" ${poster ? `poster="${poster}"` : ""} data-src="${a.loop}" aria-label="${esc(a.short)} gameplay loop"></video>
+           <button class="sc-ctl sc-pause" type="button" aria-label="Pause video">&#10074;&#10074;</button>`
+        : (poster ? `<img src="${poster}" alt="${esc(a.short)}" loading="lazy">` : "");
+      const trailer = a.trailer ? `<a class="sc-ctl sc-trailer" href="https://youtu.be/${a.trailer}" target="_blank" rel="noopener" data-track="trailer-${a.slug}">&#9654; Trailer</a>` : "";
+      return `<article class="sc-slide${i ? "" : " on"}" data-i="${i}" aria-roledescription="slide" aria-label="${i + 1} of ${list.length}: ${esc(a.short)}">
+        <div class="sc-media">${media}${engHtml(a)}${trailer}</div>
+        <div class="sc-info">
+          <div class="meta">${isNew(a) ? '<span class="m-new">NEW</span>' : ""}${a.tags.slice(0, 2).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+          <h3>${esc(a.short)}</h3>
+          <p>${esc(a.blurb)}</p>
+          ${priceHtml(a, s)}
+          <div class="sc-btns card-actions">
+            <a class="buy" href="${href}" target="_blank" rel="noopener sponsored" data-track="showcase-${a.slug}">${esc(a.storeLabel || (engineOf(a) === "unreal" ? "Get it on Fab" : "Asset Store"))}</a>
+            ${a.demo ? `<a class="demo" href="${a.demo}" target="_blank" rel="noopener" data-track="showcase-demo-${a.slug}">Play demo</a>` : ""}
+            ${a.itch ? `<a class="itch" href="${a.itch}" target="_blank" rel="noopener" data-track="showcase-itch-${a.slug}">${esc(a.itchLabel || "itch.io")}</a>` : ""}
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+    dots.innerHTML = list.map((a, i) => `<button type="button" aria-label="Show ${esc(a.short)}"${i ? "" : ' aria-current="true"'}></button>`).join("");
+    box.hidden = false;
+
+    const slides = [...track.children];
+    let cur = 0, visible = false, hover = false, userPaused = false, timer = null;
+    const go = (i) => { i = (i + slides.length) % slides.length; track.scrollTo({ left: slides[i].offsetLeft - (track.clientWidth - slides[i].clientWidth) / 2, behavior: "smooth" }); };
+    const sync = () => slides.forEach((sl, i) => {
+      const v = sl.querySelector("video"), on = i === cur;
+      sl.classList.toggle("on", on);
+      dots.children[i].setAttribute("aria-current", on ? "true" : "false");
+      if (!v) return;
+      if (on && visible && !userPaused) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+      const b = sl.querySelector(".sc-pause"); if (b) { const p = v.paused; b.innerHTML = p ? "&#9654;" : "&#10074;&#10074;"; b.setAttribute("aria-label", p ? "Play video" : "Pause video"); }
+    });
+    const tick = () => { clearInterval(timer); if (still || slides.length < 2) return; timer = setInterval(() => { if (visible && !hover && !userPaused && !document.hidden) go(cur + 1); }, 8000); };
+    const scObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > 0.6) { cur = +e.target.dataset.i; sync(); } }), { root: track, threshold: [0.6] });
+    slides.forEach((sl) => scObs.observe(sl));
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(track);
+    box.querySelector(".sc-prev").onclick = () => { go(cur - 1); tick(); };
+    box.querySelector(".sc-next").onclick = () => { go(cur + 1); tick(); };
+    [...dots.children].forEach((d, i) => d.onclick = () => { go(i); tick(); });
+    track.addEventListener("mouseenter", () => { hover = true; });
+    track.addEventListener("mouseleave", () => { hover = false; });
+    track.addEventListener("click", (e) => { const b = e.target.closest(".sc-pause"); if (!b) return; userPaused = !userPaused; sync(); });
+    document.addEventListener("visibilitychange", sync);
+    tick();
   }
 
   /* ---------- Filters ---------- */
@@ -749,7 +874,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
     document.getElementById("st-demos").textContent = window.RR_DEMOS.length;
     document.getElementById("st-demos-wrap").hidden = window.RR_DEMOS.length === 0;
     document.getElementById("st-next").textContent = ROADMAP.length;
-    renderFeatured(); renderChips(); renderGrid();
+    renderFeatured(); renderShowcase(); renderChips(); renderGrid();
   }
   window.rrRenderAll = renderAll;
 

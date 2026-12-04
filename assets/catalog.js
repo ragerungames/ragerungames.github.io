@@ -23,6 +23,8 @@
    icon      drawn icon used when there is no image
    engine    "unreal" for Fab assets (default Unity). Unreal cards use fab (link) instead of id, and price: null shows "Price on Fab".
    platforms optional badge list on the card art, e.g. ["unity", "windows"] (default: the engine)
+   loop      short silent gameplay loop for the Featured carousel, e.g. "loops/<slug>.mp4" (854x480, ~8 s, no audio, ~1 MB)
+   trailer   YouTube video id: adds a "Trailer" button on the carousel slide
    priceNote optional small text after the price (e.g. Fab licence prices)
    docs      optional docs / Quick Start page link (button), docsLabel for its text
    storeLabel / itch / itchLabel  optional: store button text, and a second button to the itch.io version
@@ -33,6 +35,7 @@
 window.RR_CATALOG = {
   /* Optional overrides only: a launch is featured automatically for its first 7 days. */
   featured: [],
+  // showcase: ["slug", ...]  optional: pick the Featured carousel slides; leave it out to show the 5 newest assets.
 
   /* TOOLS section (apps sold outside the Asset Store). track = click-counter key prefix (keep it). */
   tools: [
@@ -61,20 +64,20 @@ window.RR_CATALOG = {
   ],
 
   assets: [
-    { slug: "shorts-maker", name: "Shorts Maker for Unity: Record, Cut & Export Vertical Videos in the Editor", short: "Shorts Maker for Unity",
+    { slug: "shorts-maker", trailer: "ek4n15m5cbE", loop: "loops/shorts-maker.mp4", name: "Shorts Maker for Unity: Record, Cut & Export Vertical Videos in the Editor", short: "Shorts Maker for Unity",
       blurb: "Record your game, cut vertical Shorts and export them, all inside Unity.",
       tags: ["Video Editor", "Shorts"], price: 19.99, sale: { price: 9.99 },
       launch: "2026-12-04" /* set to the real publish date */, cat: "action", creator: true, id: 433398, img: 1, demo: null, icon: "ball",
       storeLabel: "Unity Asset", itch: "https://ragerun.itch.io/vertical-shorts-editor", itchLabel: "Windows App (itch.io)",
       platforms: ["unity", "windows"] },
 
-    { slug: "drone-flight-unreal", name: "Drone Flight Controller Pro: Realistic Physics & Creator (Unreal Engine)", short: "Drone Flight Controller Pro",
+    { slug: "drone-flight-unreal", loop: "loops/drone-flight-pro.mp4", name: "Drone Flight Controller Pro: Realistic Physics & Creator (Unreal Engine)", short: "Drone Flight Controller Pro",
       blurb: "Real multirotor drone physics and a Drone Creator for Unreal Engine 5.",
       tags: ["Drone Creator", "UE 5.8"], price: 29.99, priceNote: "Personal · Pro $59.99" /* Fab licences */,
       released: "2026-12-04", engine: "unreal", fab: "https://www.fab.com/listings/ef2e34fd-c2e0-4b91-b392-5416dc8df480",
       cat: "flight", creator: true, img: 1, demo: "demos/drone-flight-pro/" /* same demo as the Unity version */, docs: "unreal/drone-flight-controller/", icon: "drone" },
 
-    { slug: "tetherforge", name: "TetherForge: Tether Beam & Telekinesis Creator", short: "TetherForge",
+    { slug: "tetherforge", trailer: "6e05DFeuQuk", loop: "loops/tetherforge.mp4", name: "TetherForge: Tether Beam & Telekinesis Creator", short: "TetherForge",
       blurb: "Latch a springy beam: lift, throw, link, whip and vacuum anything.",
       tags: ["Telekinesis", "3D + 2D"], price: 34.99, sale: { price: 17.49 },
       launch: "2026-12-02", cat: "action", creator: true, id: 438128, img: 1, demo: "demos/tetherforge/", icon: "ball" },
@@ -84,17 +87,17 @@ window.RR_CATALOG = {
       tags: ["Bike Creator", "Park Builder"], price: 24.99, sale: { price: 12.49 },
       launch: null /* set to the publish date, e.g. "2026-11-26", plus id below */, cat: "ground", creator: false, id: null, img: null, demo: "demos/bmx-trick/", icon: "bike" },
 
-    { slug: "silly-car", name: "Silly Car Physics Controller: Jelly Cars, Stunts & Car Creator", short: "Silly Car Physics Controller",
+    { slug: "silly-car", trailer: "buYQgrXPDg8", loop: "loops/silly-car.mp4", name: "Silly Car Physics Controller: Jelly Cars, Stunts & Car Creator", short: "Silly Car Physics Controller",
       blurb: "Jelly cars, a driver who flies out, stunts and a Car Creator.",
       tags: ["Car Creator", "Park Builder"], price: 34.99, sale: { price: 17.49 },
       launch: "2026-12-01", cat: "ground", creator: true, id: 422436, img: 5, demo: "demos/silly-car/", icon: "flycar" },
 
-      { slug: "ultimate-swing", name: "Ultimate Swing Controller: Rope Swinging, Grapple & Ragdoll", short: "Ultimate Swing Controller",
+      { slug: "ultimate-swing", trailer: "UKq51Kik4_M", loop: "loops/ultimate-swing.mp4", name: "Ultimate Swing Controller: Rope Swinging, Grapple & Ragdoll", short: "Ultimate Swing Controller",
       blurb: "Rope swinging, two-hand grapple and active ragdoll, in 3D and 2D.",
       tags: ["Rope Swinging", "Ragdoll"], price: 34.99, sale: { price: 17.49, ends: "2026-12-10" },
       released: "2026-11-26", cat: "action", creator: true, id: 419686, img: 1, demo: "demos/ultimate-swing/", icon: "ball" },
 
-    { slug: "morph-tool-studio", name: "Morph Studio: Morph Any Model Into Any Other", short: "Morph Studio",
+    { slug: "morph-tool-studio", trailer: "AT6m7uhWFCE", name: "Morph Studio: Morph Any Model Into Any Other", short: "Morph Studio",
       blurb: "Morph any model into any other, now with evolving characters.",
       tags: ["Evolution", "Prop Hunt demo"], price: 29.99, sale: { price: 14.99, ends: "2026-12-02" },
       released: "2026-11-19", cat: "action", creator: true, id: 424006, img: 1, demo: "demos/morph-tool-studio/", icon: "ball" },
@@ -135,7 +138,7 @@ window.RR_CATALOG = {
       tags: ["AI racers", "Stunts"], price: 29.99,
       released: "2026-10-24", cat: "flight", creator: false, id: 418642, img: 5, demo: "demos/hybrid-vehicle/", icon: "flycar" },
 
-    { slug: "drone-flight-pro", name: "Drone Flight Controller Pro: Drone Physics & Drone Creator", short: "Drone Flight Controller Pro",
+    { slug: "drone-flight-pro", trailer: "-hDdkYj28nU", loop: "loops/drone-flight-pro.mp4", name: "Drone Flight Controller Pro: Drone Physics & Drone Creator", short: "Drone Flight Controller Pro",
       blurb: "Real multirotor physics, AI drones, turrets and missiles.",
       tags: ["Drone Creator", "Combat"], price: 34.99,
       released: "2026-10-20", cat: "flight", creator: true, id: 418284, img: 2, demo: "demos/drone-flight-pro/", icon: "drone" },
