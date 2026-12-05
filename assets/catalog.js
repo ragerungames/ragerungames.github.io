@@ -82,7 +82,7 @@ window.RR_CATALOG = {
       tags: ["Telekinesis", "3D + 2D"], price: 34.99, sale: { price: 17.49 },
       launch: "2026-12-02", cat: "action", creator: true, id: 438128, img: 1, demo: "demos/tetherforge/", icon: "ball" },
 
-    { slug: "winter-sports", name: "Winter Sports Controller", short: "Winter Sports Controller",
+    { slug: "winter-sports", trailer: "77yMyjJC5qQ", name: "Winter Sports Controller", short: "Winter Sports Controller",
       blurb: "Ski, snowboard, sled and snowmobile on real snow physics.",
       tags: ["Slope Builder", "Ski Creator"], price: 39.99, sale: { price: 19.99 },
       launch: "2026-12-06", cat: "ground", creator: true, id: 440490, img: 1, demo: "demos/winter-sports/", icon: "skate" },
