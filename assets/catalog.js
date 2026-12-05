@@ -82,6 +82,11 @@ window.RR_CATALOG = {
       tags: ["Telekinesis", "3D + 2D"], price: 34.99, sale: { price: 17.49 },
       launch: "2026-12-02", cat: "action", creator: true, id: 438128, img: 1, demo: "demos/tetherforge/", icon: "ball" },
 
+    { slug: "winter-sports", name: "Winter Sports Controller", short: "Winter Sports Controller",
+      blurb: "Ski, snowboard, sled and snowmobile on real snow physics.",
+      tags: ["Slope Builder", "Ski Creator"], price: 39.99, sale: { price: 19.99 },
+      launch: null /* set to the publish date, e.g. "2026-12-08" */, cat: "ground", creator: true, id: 440490, img: 1, demo: "demos/winter-sports/", icon: "skate" },
+
     { slug: "bmx-trick", name: "BMX Trick Controller: Physics BMX, Tricks & Park Builder", short: "BMX Trick Controller",
       blurb: "Physics BMX with flips, barspins, peg grinds and a Park Builder.",
       tags: ["Bike Creator", "Park Builder"], price: 24.99, sale: { price: 12.49 },
