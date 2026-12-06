@@ -82,7 +82,7 @@ window.RR_CATALOG = {
       tags: ["Telekinesis", "3D + 2D"], price: 34.99, sale: { price: 17.49 },
       launch: "2026-12-02", cat: "action", creator: true, id: 438128, img: 1, demo: "demos/tetherforge/", icon: "ball" },
 
-    { slug: "winter-sports", trailer: "77yMyjJC5qQ", name: "Winter Sports Controller", short: "Winter Sports Controller",
+    { slug: "winter-sports", trailer: "77yMyjJC5qQ", loop: "loops/winter-sports.mp4", name: "Winter Sports Controller", short: "Winter Sports Controller",
       blurb: "Ski, snowboard, sled and snowmobile on real snow physics.",
       tags: ["Slope Builder", "Ski Creator"], price: 39.99, sale: { price: 19.99 },
       launch: "2026-12-06", cat: "ground", creator: true, id: 440490, img: 1, demo: "demos/winter-sports/", icon: "skate" },
@@ -148,7 +148,7 @@ window.RR_CATALOG = {
       tags: ["Drone Creator", "Combat"], price: 34.99,
       released: "2026-10-20", cat: "flight", creator: true, id: 418284, img: 2, demo: "demos/drone-flight-pro/", icon: "drone" },
 
-    { slug: "paper-plane-controller-3", trailer: "jDLIbODlIKE", name: "Paper Plane Controller 3.0: Creator, Throw & Race Modes", short: "Paper Plane Controller 3.0",
+    { slug: "paper-plane-controller-3", trailer: "jDLIbODlIKE", loop: "loops/paper-plane-controller-3.mp4", name: "Paper Plane Controller 3.0: Creator, Throw & Race Modes", short: "Paper Plane Controller 3.0",
       blurb: "Design a paper plane, throw it, race it, fly it.",
       tags: ["Plane Creator", "5 Game Modes"], price: 17.99, sale: { price: 8.99 },
       launch: "2026-12-06", cat: "flight", creator: true, id: 440384, img: 1, demo: "demos/paper-plane-controller-3/", icon: "plane" },
