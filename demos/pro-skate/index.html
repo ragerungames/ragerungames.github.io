@@ -7,7 +7,7 @@
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<meta name="description" content="Play the Pro Skate Controller demo in your browser: physics skateboarding with flip tricks, grinds, manuals, lip tricks and ragdoll bails in two skate parks, plus downhill racing on an Alpine pass with splits and a ghost. A Unity asset by RageRun Games.">
+<meta name="description" content="Play the Pro Skate Controller demo in your browser: physics skateboarding with flip tricks, grinds, manuals, lip tricks and ragdoll bails in two skate parks, plus downhill racing on an Alpine pass with splits and a ghost, and Toon and Comic Ink looks. A Unity asset by RageRun Games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +42,7 @@
 </head>
 <body>
 <header>
-  <a class="back" href="https://ragerungames.github.io/">← RageRun Games</a>
+  <a class="back" href="https://ragerungames.com/">← RageRun Games</a>
   <h1>Pro Skate Controller <span>web demo</span></h1>
   <a class="buy" href="https://assetstore.unity.com/packages/slug/419320?aid=1101l3IyVT" target="_blank" rel="noopener sponsored">Get it on the Asset Store</a>
 </header>
@@ -68,6 +68,8 @@
       <span><kbd>B</kbd> step off</span>
       <span><kbd>C</kbd> powerslide</span>
       <span><kbd>R</kbd> reset</span>
+      <span><kbd>M</kbd> looks</span>
+      <span><kbd>V</kbd> camera</span>
       <span><kbd>H</kbd> all controls</span>
       <span><kbd>Backspace</kbd> back to menu</span>
     </div>
@@ -85,17 +87,17 @@
     errorBox.style.display = "block";
   }
   const config = {
-    dataUrl: "Build/pro-skate.data.unityweb",
-    frameworkUrl: "Build/pro-skate.framework.js.unityweb",
-    codeUrl: "Build/pro-skate.wasm.unityweb",
+    dataUrl: "Build/pro-skate.data.unityweb?v=14",
+    frameworkUrl: "Build/pro-skate.framework.js.unityweb?v=14",
+    codeUrl: "Build/pro-skate.wasm.unityweb?v=14",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "RageRun Games",
     productName: "Pro Skate Controller",
-    productVersion: "1.2",
+    productVersion: "1.4",
     showBanner: showBanner,
   };
   const script = document.createElement("script");
-  script.src = "Build/pro-skate.loader.js";
+  script.src = "Build/pro-skate.loader.js?v=14";
   script.onload = () => {
     createUnityInstance(canvas, config, (p) => {
       document.getElementById("bar").style.width = (100 * p) + "%";
