@@ -148,7 +148,7 @@ window.RR_CATALOG = {
       tags: ["Drone Creator", "Combat"], price: 34.99,
       released: "2026-10-20", cat: "flight", creator: true, id: 418284, img: 2, demo: "demos/drone-flight-pro/", icon: "drone" },
 
-    { slug: "paper-plane-controller-3", trailer: "JiyWvx2cEUU", name: "Paper Plane Controller 3.0: Creator, Throw & Race Modes", short: "Paper Plane Controller 3.0",
+    { slug: "paper-plane-controller-3", trailer: "jDLIbODlIKE", name: "Paper Plane Controller 3.0: Creator, Throw & Race Modes", short: "Paper Plane Controller 3.0",
       blurb: "Design a paper plane, throw it, race it, fly it.",
       tags: ["Plane Creator", "5 Game Modes"], price: 17.99, sale: { price: 8.99 },
       launch: "2026-12-06", cat: "flight", creator: true, id: 440384, img: 1, demo: "demos/paper-plane-controller-3/", icon: "plane" },
