@@ -90,17 +90,17 @@
     errorBox.style.display = "block";
   }
   const config = {
-    dataUrl: "Build/roller-skate.data.unityweb",
-    frameworkUrl: "Build/roller-skate.framework.js.unityweb",
-    codeUrl: "Build/roller-skate.wasm.unityweb",
+    dataUrl: "Build/roller-skate.data.unityweb?v=20261207",
+    frameworkUrl: "Build/roller-skate.framework.js.unityweb?v=20261207",
+    codeUrl: "Build/roller-skate.wasm.unityweb?v=20261207",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "RageRun Games",
     productName: "Roller Skate Controller",
-    productVersion: "1.0",
+    productVersion: "1.2",
     showBanner: showBanner,
   };
   const script = document.createElement("script");
-  script.src = "Build/roller-skate.loader.js";
+  script.src = "Build/roller-skate.loader.js?v=20261207";
   script.onload = () => {
     createUnityInstance(canvas, config, (p) => {
       document.getElementById("bar").style.width = (100 * p) + "%";

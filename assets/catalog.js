@@ -168,7 +168,7 @@ window.RR_CATALOG = {
     { slug: "roller-skate", name: "Roller Skate Controller: Physics Inline Skating Kit", short: "Roller Skate Controller",
       blurb: "Inline skating with grinds, powerslides and wall rides.",
       tags: ["Skate Creator", "IK body"], price: 32.99,
-      released: "2026-10-08", cat: "ground", creator: false, id: 417478, img: 7,
+      released: "2026-10-08", cat: "ground", creator: false, id: 417478, img: 8,
       local: "https://assetstorev1-prd-cdn.unity3d.com/key-image/3239068b-2bae-48f8-a6da-6804c88f33fb.png?v=1", demo: "demos/roller-skate/", icon: "skate" },
 
     { slug: "unicycle", name: "Unicycle Controller: Physics Balance & Party Game", short: "Unicycle Controller",
