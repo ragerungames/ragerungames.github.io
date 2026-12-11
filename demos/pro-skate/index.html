@@ -7,7 +7,7 @@
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<meta name="description" content="Play the Pro Skate Controller demo in your browser: physics skateboarding with flip tricks, grinds, manuals, lip tricks and ragdoll bails in two skate parks, plus downhill racing on an Alpine pass with splits and a ghost, and Toon and Comic Ink looks. A Unity asset by RageRun Games.">
+<meta name="description" content="Play the Pro Skate Controller demo in your browser: physics skateboarding with flip tricks, grinds, manuals, lip tricks and ragdoll bails in two skate parks, plus downhill on the Alpine Pass and the Forest Road with hand-down slides, drifts, the air brake, real cloth, road users and a Traffic Run, and Toon and Comic Ink looks. A Unity asset by RageRun Games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -51,7 +51,7 @@
   <div class="stage">
     <canvas id="unity-canvas" tabindex="-1"></canvas>
     <div class="loading" id="loading">
-      <b>Loading the skate parks…</b>
+      <b>Loading the parks and the pass…</b>
       <div class="bar"><i id="bar"></i></div>
       <small id="pct">0%</small>
     </div>
@@ -67,6 +67,8 @@
       <span><kbd>Q</kbd><kbd>E</kbd> grabs</span>
       <span><kbd>B</kbd> step off</span>
       <span><kbd>C</kbd> powerslide</span>
+      <span><kbd>S</kbd> air brake (downhill)</span>
+      <span><kbd>Z</kbd> Traffic Run</span>
       <span><kbd>R</kbd> reset</span>
       <span><kbd>M</kbd> looks</span>
       <span><kbd>V</kbd> camera</span>
@@ -75,7 +77,7 @@
     </div>
     <button id="fs" type="button">Fullscreen</button>
   </div>
-  <p class="note">Click the game first so it gets your keys. Gamepads work too: press a button to connect. Press H in a park for the full controls card. Downhill: kick off on GO, stop pushing to tuck, powerslide (C) before the hairpins; R goes back to the last split, hold R to restart.</p>
+  <p class="note">Click the game first so it gets your keys. Gamepads work too: press a button to connect. Press H in a park for the full controls card. Downhill: kick off on GO, stop pushing to tuck. Hold S at speed for the air brake, C straight for a hand-down slide, C while steering into a bend to drift. Z switches between the Time Trial and the Traffic Run. R goes back to the last split, hold R to restart.</p>
 </main>
 <script>
   if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) document.getElementById("mobile-note").style.display = "block";
@@ -87,17 +89,17 @@
     errorBox.style.display = "block";
   }
   const config = {
-    dataUrl: "Build/pro-skate.data.unityweb?v=14",
-    frameworkUrl: "Build/pro-skate.framework.js.unityweb?v=14",
-    codeUrl: "Build/pro-skate.wasm.unityweb?v=14",
+    dataUrl: "Build/pro-skate.data.unityweb?v=15",
+    frameworkUrl: "Build/pro-skate.framework.js.unityweb?v=15",
+    codeUrl: "Build/pro-skate.wasm.unityweb?v=15",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "RageRun Games",
     productName: "Pro Skate Controller",
-    productVersion: "1.4",
+    productVersion: "1.5",
     showBanner: showBanner,
   };
   const script = document.createElement("script");
-  script.src = "Build/pro-skate.loader.js?v=14";
+  script.src = "Build/pro-skate.loader.js?v=15";
   script.onload = () => {
     createUnityInstance(canvas, config, (p) => {
       document.getElementById("bar").style.width = (100 * p) + "%";
