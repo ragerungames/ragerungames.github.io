@@ -7,7 +7,7 @@
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<meta name="description" content="Play the Winter Sports Controller demo in your browser: ski, snowboard, sled and snowmobile through a Freeride forest or down the mountain, with tricks, rails, a yeti and an avalanche. A Unity asset by RageRun Games.">
+<meta name="description" content="Play the Winter Sports Controller demo in your browser: ski, snowboard, sled and snowmobile through a Freeride forest, down the mountain or in the new Freestyle Session terrain park, with freestyle tricks, rails, a Trick School, a yeti and an avalanche. A Unity asset by RageRun Games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -74,7 +74,7 @@
     </div>
     <button id="fs" type="button">Fullscreen</button>
   </div>
-  <p class="note">Click the game first so it gets your keys. Gamepads work too: press a button to connect. Pick a ride in the menu. H shows the full controls.</p>
+  <p class="note">Click the game first so it gets your keys. Gamepads work too: press a button to connect. Pick a ride in the menu, or FREESTYLE for the 1.1 terrain park with freestyle controls and the Trick School (I opens the lessons). H shows the full controls.</p>
 </main>
 <script>
   if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) document.getElementById("mobile-note").style.display = "block";
@@ -86,12 +86,12 @@
     errorBox.style.display = "block";
   }
   const config = {
-    frameworkUrl: "Build/winter-sports.framework.js.unityweb?v=20261206",
-    codeUrl: "Build/winter-sports.wasm.unityweb?v=20261206",
+    frameworkUrl: "Build/winter-sports.framework.js.unityweb?v=20261211",
+    codeUrl: "Build/winter-sports.wasm.unityweb?v=20261211",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "RageRun Games",
     productName: "Winter Sports Controller",
-    productVersion: "1.0",
+    productVersion: "1.1",
     showBanner: showBanner,
   };
   // The data file is stored in two parts (file size limit); join them before starting.
@@ -104,10 +104,10 @@
     return URL.createObjectURL(new Blob(parts, { type: "application/octet-stream" }));
   }
   const script = document.createElement("script");
-  script.src = "Build/winter-sports.loader.js?v=20261206";
+  script.src = "Build/winter-sports.loader.js?v=20261211";
   script.onload = async () => {
     try {
-      config.dataUrl = await joinParts(["Build/winter-sports.data.part1.unityweb?v=20261206", "Build/winter-sports.data.part2.unityweb?v=20261206"]);
+      config.dataUrl = await joinParts(["Build/winter-sports.data.part1.unityweb?v=20261211", "Build/winter-sports.data.part2.unityweb?v=20261211"]);
     } catch (e) { showBanner(String(e.message || e), "error"); return; }
     createUnityInstance(canvas, config, (p) => {
       document.getElementById("bar").style.width = (100 * p) + "%";
