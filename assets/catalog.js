@@ -135,7 +135,7 @@ window.RR_CATALOG = {
     { slug: "pro-skate", name: "Pro Skate Controller: Skateboarding Physics, Tricks & Park Builder", short: "Pro Skate Controller",
       blurb: "Flick-stick skateboarding with grinds, manuals and a Park Builder.",
       tags: ["Skateboard Creator", "Park Builder"], price: 39.99,
-      released: "2026-10-28", cat: "ground", creator: true, id: 419320, img: 6,
+      released: "2026-10-28", cat: "ground", creator: true, id: 419320, img: 7,
       local: "https://assetstorev1-prd-cdn.unity3d.com/key-image/1b5c9b09-05c5-4dc3-9273-8eb31ea14f81.jpg?v=1", demo: "demos/pro-skate/", icon: "skate" },
 
     { slug: "hybrid-vehicle", name: "Hybrid Vehicle Controller 2: Flying Car, Drone, Stunts & AI", short: "Hybrid Vehicle Controller 2",
