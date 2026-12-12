@@ -86,8 +86,8 @@
     errorBox.style.display = "block";
   }
   const config = {
-    frameworkUrl: "Build/winter-sports.framework.js.unityweb?v=20261212",
-    codeUrl: "Build/winter-sports.wasm.unityweb?v=20261212",
+    frameworkUrl: "Build/winter-sports.framework.js.unityweb?v=20261212b",
+    codeUrl: "Build/winter-sports.wasm.unityweb?v=20261212b",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "RageRun Games",
     productName: "Winter Sports Controller",
@@ -104,10 +104,10 @@
     return URL.createObjectURL(new Blob(parts, { type: "application/octet-stream" }));
   }
   const script = document.createElement("script");
-  script.src = "Build/winter-sports.loader.js?v=20261212";
+  script.src = "Build/winter-sports.loader.js?v=20261212b";
   script.onload = async () => {
     try {
-      config.dataUrl = await joinParts(["Build/winter-sports.data.part1.unityweb?v=20261212", "Build/winter-sports.data.part2.unityweb?v=20261212"]);
+      config.dataUrl = await joinParts(["Build/winter-sports.data.part1.unityweb?v=20261212b", "Build/winter-sports.data.part2.unityweb?v=20261212b"]);
     } catch (e) { showBanner(String(e.message || e), "error"); return; }
     createUnityInstance(canvas, config, (p) => {
       document.getElementById("bar").style.width = (100 * p) + "%";
