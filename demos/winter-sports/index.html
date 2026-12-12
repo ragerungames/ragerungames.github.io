@@ -7,7 +7,7 @@
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<meta name="description" content="Play the Winter Sports Controller demo in your browser: ski, snowboard, sled and snowmobile through a Freeride forest, down the mountain or in the new Freestyle Session terrain park, with freestyle tricks, rails, a Trick School, a yeti and an avalanche. A Unity asset by RageRun Games.">
+<meta name="description" content="Play the Winter Sports Controller demo in your browser: ski, snowboard, sled and snowmobile through a Freeride forest, down the mountain, a Freestyle Session terrain park or the new Winter Race: a Super-G and a slalom with real edge carving, a ghost to beat and CPU racers. A Unity asset by RageRun Games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -36,6 +36,9 @@
   kbd { font-family: inherit; font-size: 12px; font-weight: 600; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 2px 6px; }
   button { font: inherit; font-weight: 700; font-size: 14px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
   button:hover { border-color: var(--ink); }
+  .btns { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .pc { text-decoration: none; font-weight: 700; font-size: 14px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+  .pc:hover { border-color: var(--ink); }
   .note { color: var(--muted); font-size: 13px; margin-top: 10px; }
   .mobile-note { display: none; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; }
 </style>
@@ -72,12 +75,23 @@
       <span><kbd>H</kbd> controls</span>
       <span><kbd>Backspace</kbd> back to menu</span>
     </div>
-    <button id="fs" type="button">Fullscreen</button>
+    <span class="btns">
+      <a class="pc" id="pc" href="#" target="_blank" rel="noopener" data-track="demo-pc-winter-sports" hidden>Download PC demo (Windows)</a>
+      <button id="fs" type="button">Fullscreen</button>
+    </span>
   </div>
-  <p class="note">Click the game first so it gets your keys. Gamepads work too: press a button to connect. Pick a ride in the menu, or FREESTYLE for the 1.1 terrain park with freestyle controls and the Trick School (I opens the lessons). H shows the full controls.</p>
+  <p class="note">Click the game first so it gets your keys. Gamepads work too: press a button to connect. Pick a ride in the menu, FREESTYLE for the terrain park with freestyle controls and the Trick School (I opens the lessons), or WINTER RACE for the Super-G and slalom (hold Shift to tuck). H shows the full controls.</p>
+  <p class="note" id="pc-note" hidden>Smoother on PC: the browser version is lighter.</p>
 </main>
 <script>
   if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) document.getElementById("mobile-note").style.display = "block";
+  // PC demo (Windows): paste the zip link here to show the button. Empty = hidden.
+  const PC_DEMO_URL = "";
+  if (PC_DEMO_URL) {
+    const pc = document.getElementById("pc");
+    pc.href = PC_DEMO_URL; pc.hidden = false;
+    document.getElementById("pc-note").hidden = false;
+  }
   const canvas = document.getElementById("unity-canvas");
   const errorBox = document.getElementById("error");
   function showBanner(msg, type) {
@@ -86,12 +100,12 @@
     errorBox.style.display = "block";
   }
   const config = {
-    frameworkUrl: "Build/winter-sports.framework.js.unityweb?v=20261212b",
-    codeUrl: "Build/winter-sports.wasm.unityweb?v=20261212b",
+    frameworkUrl: "Build/winter-sports.framework.js.unityweb?v=20261213",
+    codeUrl: "Build/winter-sports.wasm.unityweb?v=20261213",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "RageRun Games",
     productName: "Winter Sports Controller",
-    productVersion: "1.1",
+    productVersion: "1.2",
     showBanner: showBanner,
   };
   // The data file is stored in two parts (file size limit); join them before starting.
@@ -104,10 +118,10 @@
     return URL.createObjectURL(new Blob(parts, { type: "application/octet-stream" }));
   }
   const script = document.createElement("script");
-  script.src = "Build/winter-sports.loader.js?v=20261212b";
+  script.src = "Build/winter-sports.loader.js?v=20261213";
   script.onload = async () => {
     try {
-      config.dataUrl = await joinParts(["Build/winter-sports.data.part1.unityweb?v=20261212b", "Build/winter-sports.data.part2.unityweb?v=20261212b"]);
+      config.dataUrl = await joinParts(["Build/winter-sports.data.part1.unityweb?v=20261213", "Build/winter-sports.data.part2.unityweb?v=20261213"]);
     } catch (e) { showBanner(String(e.message || e), "error"); return; }
     createUnityInstance(canvas, config, (p) => {
       document.getElementById("bar").style.width = (100 * p) + "%";
@@ -148,6 +162,10 @@
       fetch(BASE + "/hit/" + NS + "/" + buyKey, { keepalive: true }).then((r) => r.json()).then((d) => { if (typeof d.value === "number") { buyN = d.value; pill.textContent = "clicks " + buyN; sync(); } }).catch(() => {});
     });
   }
+  /* Click tracker for the PC demo button (same counter service). */
+  document.querySelectorAll("a[data-track]").forEach((a) => a.addEventListener("click", () => {
+    fetch(BASE + "/hit/" + NS + "/" + a.dataset.track, { keepalive: true }).catch(() => {});
+  }));
   const KEY = "rr-visits-shown";
   const show = (on) => { box.style.display = on ? "block" : "none"; try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {} sync(); };
   try { if (localStorage.getItem(KEY) === "1") box.style.display = "block"; } catch (e) {} sync();
