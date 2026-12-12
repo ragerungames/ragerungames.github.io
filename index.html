@@ -1042,15 +1042,18 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
     badge.append(cell("Total visits", "l"), cell(String(counts.home + demos), "r"));
     const sub = document.createElement("span"); sub.className = "rr-sub";
     sub.textContent = "home " + counts.home + " \u00b7 demos " + demos;
-    box.append(badge, sub);
+    const dBadge = document.createElement("span"); dBadge.className = "rr-badge"; dBadge.style.marginLeft = "14px";
+    const dr = cell(String(counts["social-discord"] || 0), "r"); dr.style.background = "#5865f2";
+    dBadge.append(cell("Discord clicks", "l"), dr);
+    box.append(badge, sub, dBadge);
   }
 
   async function refresh() {
     await hitHome;
-    const keys = (window.RR_DEMOS || []).map((s) => "demo-" + s).concat("steam-wishlist", window.RR_STORE || []);
+    const keys = (window.RR_DEMOS || []).map((s) => "demo-" + s).concat("steam-wishlist", "social-discord", window.RR_STORE || []);
     if (typeof counts.home !== "number") keys.push("home");
     const vals = await Promise.all(keys.map((k) => read(BASE + "/get/" + NS + "/" + k)));
-    keys.forEach((k, i) => { if (vals[i] !== null) counts[k] = vals[i]; else if (/^(store-|steam-)/.test(k) || /-(buy|page)$/.test(k)) counts[k] = 0; });
+    keys.forEach((k, i) => { if (vals[i] !== null) counts[k] = vals[i]; else if (/^(store-|steam-|social-)/.test(k) || /-(buy|page)$/.test(k)) counts[k] = 0; });
     renderTotal(); paint();
   }
 

@@ -92,6 +92,16 @@
     <div class="d-text"><b>Join the RageRun Discord</b><span>Ask questions, share what you build and hear about new assets.</span></div>
     <a class="d-btn" href="https://discord.gg/kj8D8kwttZ" target="_blank" rel="noopener">Join our Discord</a>
   </div>
+  <script>
+    /* Counts Discord button clicks under one shared total (shown on the home page with Shift + + + ). */
+    (function () {
+      var b = document.querySelector(".rr-discord .d-btn");
+      if (!b) return;
+      b.addEventListener("click", function () {
+        try { fetch("https://abacus.jasoncameron.dev/hit/ragerungames-site/social-discord", { keepalive: true }).catch(function () {}); } catch (e) {}
+      });
+    })();
+  </script>
 </main>
 <script>
   if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) document.getElementById("mobile-note").style.display = "block";
