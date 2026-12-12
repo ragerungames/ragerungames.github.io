@@ -67,7 +67,7 @@ window.RR_CATALOG = {
     { slug: "shorts-maker", trailer: "ek4n15m5cbE", loop: "loops/shorts-maker.mp4", name: "Shorts Maker for Unity: Record, Cut & Export Vertical Videos in the Editor", short: "Shorts Maker for Unity",
       blurb: "Record your game, cut vertical Shorts and export them, all inside Unity.",
       tags: ["Video Editor", "Shorts"], price: 19.99, sale: { price: 9.99 },
-      launch: "2026-12-04" /* set to the real publish date */, cat: "action", creator: true, id: 433398, img: 1, demo: null, icon: "ball",
+      launch: "2026-12-04" /* set to the real publish date */, cat: "action", creator: true, id: 433398, img: 2, demo: null, icon: "ball",
       storeLabel: "Unity Asset", itch: "https://ragerun.itch.io/vertical-shorts-editor", itchLabel: "Windows App (itch.io)",
       platforms: ["unity", "windows"] },
 
@@ -80,12 +80,12 @@ window.RR_CATALOG = {
     { slug: "tetherforge", trailer: "6e05DFeuQuk", loop: "loops/tetherforge.mp4", name: "TetherForge: Tether Beam & Telekinesis Creator", short: "TetherForge",
       blurb: "Latch a springy beam: lift, throw, link, whip and vacuum anything.",
       tags: ["Telekinesis", "3D + 2D"], price: 34.99, sale: { price: 17.49 },
-      launch: "2026-12-02", cat: "action", creator: true, id: 438128, img: 1, demo: "demos/tetherforge/", icon: "ball" },
+      launch: "2026-12-02", cat: "action", creator: true, id: 438128, img: 2, demo: "demos/tetherforge/", icon: "ball" },
 
     { slug: "winter-sports", trailer: "9WNddl9sB4M", loop: "loops/winter-sports.mp4", name: "Winter Sports Controller", short: "Winter Sports Controller",
       blurb: "Ski, snowboard, sled and snowmobile on real snow, now with freestyle tricks and a Trick School.",
       tags: ["Slope Builder", "Ski Creator"], price: 39.99, sale: { price: 19.99 },
-      launch: "2026-12-06", cat: "ground", creator: true, id: 440490, img: 1, demo: "demos/winter-sports/", icon: "skate" },
+      launch: "2026-12-06", cat: "ground", creator: true, id: 440490, img: 2, demo: "demos/winter-sports/", icon: "skate" },
 
     { slug: "bmx-trick", name: "BMX Trick Controller: Physics BMX, Tricks & Park Builder", short: "BMX Trick Controller",
       blurb: "Physics BMX with flips, barspins, peg grinds and a Park Builder.",
@@ -95,74 +95,74 @@ window.RR_CATALOG = {
     { slug: "silly-car", trailer: "buYQgrXPDg8", loop: "loops/silly-car.mp4", name: "Silly Car Physics Controller: Jelly Cars, Stunts & Car Creator", short: "Silly Car Physics Controller",
       blurb: "Jelly cars, a driver who flies out, stunts and a Car Creator.",
       tags: ["Car Creator", "Park Builder"], price: 34.99, sale: { price: 17.49 },
-      launch: "2026-12-01", cat: "ground", creator: true, id: 422436, img: 5, demo: "demos/silly-car/", icon: "flycar" },
+      launch: "2026-12-01", cat: "ground", creator: true, id: 422436, img: 6, demo: "demos/silly-car/", icon: "flycar" },
 
       { slug: "ultimate-swing", trailer: "UKq51Kik4_M", loop: "loops/ultimate-swing.mp4", name: "Ultimate Swing Controller: Rope Swinging, Grapple & Ragdoll", short: "Ultimate Swing Controller",
       blurb: "Rope swinging, two-hand grapple and active ragdoll, in 3D and 2D.",
       tags: ["Rope Swinging", "Ragdoll"], price: 34.99, sale: { price: 17.49, ends: "2026-12-10" },
-      released: "2026-11-26", cat: "action", creator: true, id: 419686, img: 1, demo: "demos/ultimate-swing/", icon: "ball" },
+      released: "2026-11-26", cat: "action", creator: true, id: 419686, img: 2, demo: "demos/ultimate-swing/", icon: "ball" },
 
     { slug: "morph-tool-studio", trailer: "AT6m7uhWFCE", name: "Morph Studio: Morph Any Model Into Any Other", short: "Morph Studio",
       blurb: "Morph any model into any other, now with evolving characters.",
       tags: ["Evolution", "Prop Hunt demo"], price: 29.99, sale: { price: 14.99, ends: "2026-12-02" },
-      released: "2026-11-19", cat: "action", creator: true, id: 424006, img: 1, demo: "demos/morph-tool-studio/", icon: "ball" },
+      released: "2026-11-19", cat: "action", creator: true, id: 424006, img: 2, demo: "demos/morph-tool-studio/", icon: "ball" },
 
     { slug: "wobbly-brawl", name: "Wobbly Brawl: Party Fighting Kit", short: "Wobbly Brawl",
       blurb: "Active-ragdoll party brawler: punch, grab and throw.",
       tags: ["Up to 8 players", "5 modes"], price: 34.99, sale: { price: 17.49, ends: "2026-11-28" },
-      released: "2026-11-14", cat: "action", creator: false, id: 418486, img: 1, demo: "demos/wobbly-brawl/", icon: "ball" },
+      released: "2026-11-14", cat: "action", creator: false, id: 418486, img: 2, demo: "demos/wobbly-brawl/", icon: "ball" },
 
     { slug: "silly-character-kit", name: "Silly Character Kit: Googly Eyes & Wobbly Body", short: "Silly Character Kit",
       blurb: "Googly eyes, cartoon faces and wobbly bodies for any character.",
       tags: ["17 body types", "Setup Window"], price: 19.99,
-      released: "2026-11-09", cat: "action", creator: true, id: 417970, img: 4, demo: "demos/silly-character-kit/", icon: "ball" },
+      released: "2026-11-09", cat: "action", creator: true, id: 417970, img: 5, demo: "demos/silly-character-kit/", icon: "ball" },
 
     { slug: "abilityforge-3d", name: "AbilityForge 3D: First-Person Abilities & Throwable Weapons", short: "AbilityForge 3D",
       blurb: "40+ first-person abilities and throwables you can recall.",
       tags: ["Ability Creator", "Throwables"], price: 34.99,
-      released: "2026-11-06", cat: "action", creator: true, id: 418184, img: 5, demo: "demos/abilityforge-3d/", icon: "ball" },
+      released: "2026-11-06", cat: "action", creator: true, id: 418184, img: 6, demo: "demos/abilityforge-3d/", icon: "ball" },
 
     { slug: "pogo-stick", name: "Pogo Stick Controller 2.0: Physics Pogo, Tricks & Party Modes", short: "Pogo Stick Controller 2.0",
       blurb: "Bouncy pogo physics, air tricks and four party modes.",
       tags: ["Game template", "4 modes"], price: 29.99,
-      released: "2026-11-04", cat: "action", creator: false, id: 418050, img: 5, demo: "demos/pogo-stick/", icon: "ball" },
+      released: "2026-11-04", cat: "action", creator: false, id: 418050, img: 6, demo: "demos/pogo-stick/", icon: "ball" },
 
     { slug: "swarm-shapeshifter", name: "Swarm Shapeshifter Controller: Morphing Swarm Body & Form Creator", short: "Swarm Shapeshifter",
       blurb: "A body of thousands of leaves that morphs into 18 forms.",
       tags: ["Form Creator", "18 forms"], price: 44.99,
-      released: "2026-11-01", cat: "action", creator: true, id: 422438, img: 7, demo: "demos/swarm-shapeshifter/", icon: "ball" },
+      released: "2026-11-01", cat: "action", creator: true, id: 422438, img: 8, demo: "demos/swarm-shapeshifter/", icon: "ball" },
 
     { slug: "pro-skate", name: "Pro Skate Controller: Skateboarding Physics, Tricks & Park Builder", short: "Pro Skate Controller",
       blurb: "Flick-stick skateboarding with grinds, manuals and a Park Builder.",
       tags: ["Skateboard Creator", "Park Builder"], price: 39.99,
-      released: "2026-10-28", cat: "ground", creator: true, id: 419320, img: 5,
+      released: "2026-10-28", cat: "ground", creator: true, id: 419320, img: 6,
       local: "https://assetstorev1-prd-cdn.unity3d.com/key-image/1b5c9b09-05c5-4dc3-9273-8eb31ea14f81.jpg?v=1", demo: "demos/pro-skate/", icon: "skate" },
 
     { slug: "hybrid-vehicle", name: "Hybrid Vehicle Controller 2: Flying Car, Drone, Stunts & AI", short: "Hybrid Vehicle Controller 2",
       blurb: "A car that folds its wheels into fans and flies like a drone.",
       tags: ["AI racers", "Stunts"], price: 29.99,
-      released: "2026-10-24", cat: "flight", creator: false, id: 418642, img: 5, demo: "demos/hybrid-vehicle/", icon: "flycar" },
+      released: "2026-10-24", cat: "flight", creator: false, id: 418642, img: 6, demo: "demos/hybrid-vehicle/", icon: "flycar" },
 
     { slug: "drone-flight-pro", trailer: "-hDdkYj28nU", loop: "loops/drone-flight-pro.mp4", name: "Drone Flight Controller Pro: Drone Physics & Drone Creator", short: "Drone Flight Controller Pro",
       blurb: "Real multirotor physics, AI drones, turrets and missiles.",
       tags: ["Drone Creator", "Combat"], price: 34.99,
-      released: "2026-10-20", cat: "flight", creator: true, id: 418284, img: 2, demo: "demos/drone-flight-pro/", icon: "drone" },
+      released: "2026-10-20", cat: "flight", creator: true, id: 418284, img: 3, demo: "demos/drone-flight-pro/", icon: "drone" },
 
     { slug: "paper-plane-controller-3", trailer: "jDLIbODlIKE", loop: "loops/paper-plane-controller-3.mp4", name: "Paper Plane Controller 3.0: Creator, Throw & Race Modes", short: "Paper Plane Controller 3.0",
       blurb: "Design a paper plane, throw it, race it, fly it.",
       tags: ["Plane Creator", "5 Game Modes"], price: 17.99, sale: { price: 8.99 },
-      launch: "2026-12-06", cat: "flight", creator: true, id: 440384, img: 1, demo: "demos/paper-plane-controller-3/", icon: "plane" },
+      launch: "2026-12-06", cat: "flight", creator: true, id: 440384, img: 2, demo: "demos/paper-plane-controller-3/", icon: "plane" },
 
     { slug: "fold-and-fly", name: "Fold & Fly: Paper Plane Controller With Creator", short: "Fold & Fly",
       blurb: "Fold it, throw it, fly it: physics paper planes.",
       tags: ["Plane Creator", "Mobile + touch"], price: 24.99,
-      released: "2026-10-16", cat: "flight", creator: true, id: 418984, img: 7,
+      released: "2026-10-16", cat: "flight", creator: true, id: 418984, img: 8,
       local: "https://assetstorev1-prd-cdn.unity3d.com/key-image/75e59232-e464-4dab-bf2d-619eb1cdfd71.jpg?v=1", demo: "demos/fold-and-fly/", icon: "plane" },
 
     { slug: "ball-balance", name: "Ball Balance Controller: Rolling Ball Physics & Party Game", short: "Ball Balance Controller",
       blurb: "A googly-eyed rider balancing on a giant rolling ball.",
       tags: ["11 games", "Level designer"], price: 24.99,
-      released: "2026-10-12", cat: "balance", creator: false, id: 417744, img: 6,
+      released: "2026-10-12", cat: "balance", creator: false, id: 417744, img: 7,
       local: "https://assetstorev1-prd-cdn.unity3d.com/key-image/c21efb35-bd57-4121-a2bc-3e166b6ff1cd.jpg?v=1", demo: "demos/ball-balance/", icon: "ball" },
 
     { slug: "roller-skate", name: "Roller Skate Controller: Physics Inline Skating Kit", short: "Roller Skate Controller",
@@ -174,7 +174,7 @@ window.RR_CATALOG = {
     { slug: "unicycle", name: "Unicycle Controller: Physics Balance & Party Game", short: "Unicycle Controller",
       blurb: "Keep pedalling to stay up: balance, ragdoll falls, tricks.",
       tags: ["Local multiplayer", "CPU riders"], price: 29.99,
-      released: "2026-10-04", cat: "balance", creator: false, id: 418182, img: 6,
+      released: "2026-10-04", cat: "balance", creator: false, id: 418182, img: 7,
       local: "https://assetstorev1-prd-cdn.unity3d.com/key-image/cd1a4aba-d767-4f97-9ec1-b235b54b8586.jpg?v=1", demo: "demos/unicycle/", icon: "unicycle" }
   ]
 };
