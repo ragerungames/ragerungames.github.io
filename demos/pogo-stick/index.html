@@ -70,6 +70,7 @@
     <div class="keys">
       <span>Click a mode to pick it, click again (or Enter / Space) to play</span>
       <span>The controls card in each mode shows the keys</span>
+      <span>In the air: <kbd>Q</kbd><kbd>E</kbd> spin, hold Trick + <kbd>A</kbd><kbd>D</kbd> barrel roll</span>
     </div>
     <button id="fs" type="button">Fullscreen</button>
   </div>
@@ -100,18 +101,29 @@
     errorBox.style.display = "block";
   }
   const config = {
-    dataUrl: "Build/pogo-stick.data.unityweb",
-    frameworkUrl: "Build/pogo-stick.framework.js.unityweb",
-    codeUrl: "Build/pogo-stick.wasm.unityweb",
+    frameworkUrl: "Build/pogo-stick.framework.js.unityweb?v=21",
+    codeUrl: "Build/pogo-stick.wasm.unityweb?v=21",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "RageRun Games",
     productName: "Pogo Stick Controller 2.0",
-    productVersion: "1.0",
+    productVersion: "2.1",
     showBanner: showBanner,
   };
+  // The data file is stored in two parts (file size limit); join them before starting.
+  async function joinParts(urls) {
+    const parts = await Promise.all(urls.map(async (u) => {
+      const r = await fetch(u);
+      if (!r.ok) throw new Error("Couldn't load " + u + " (" + r.status + ")");
+      return r.arrayBuffer();
+    }));
+    return URL.createObjectURL(new Blob(parts, { type: "application/octet-stream" }));
+  }
   const script = document.createElement("script");
-  script.src = "Build/pogo-stick.loader.js";
-  script.onload = () => {
+  script.src = "Build/pogo-stick.loader.js?v=21";
+  script.onload = async () => {
+    try {
+      config.dataUrl = await joinParts(["Build/pogo-stick.data.part1.unityweb?v=21", "Build/pogo-stick.data.part2.unityweb?v=21"]);
+    } catch (e) { showBanner(String(e.message || e), "error"); return; }
     createUnityInstance(canvas, config, (p) => {
       document.getElementById("bar").style.width = (100 * p) + "%";
       document.getElementById("pct").textContent = Math.round(100 * p) + "%";

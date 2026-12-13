@@ -125,7 +125,7 @@ window.RR_CATALOG = {
     { slug: "pogo-stick", name: "Pogo Stick Controller 2.0: Physics Pogo, Tricks & Party Modes", short: "Pogo Stick Controller 2.0",
       blurb: "Bouncy pogo physics, air tricks and four party modes.",
       tags: ["Game template", "4 modes"], price: 29.99,
-      released: "2026-11-04", cat: "action", creator: false, id: 418050, img: 6, demo: "demos/pogo-stick/", icon: "ball" },
+      released: "2026-11-04", cat: "action", creator: false, id: 418050, img: 7, demo: "demos/pogo-stick/", icon: "ball" },
 
     { slug: "swarm-shapeshifter", name: "Swarm Shapeshifter Controller: Morphing Swarm Body & Form Creator", short: "Swarm Shapeshifter",
       blurb: "A body of thousands of leaves that morphs into 18 forms.",
