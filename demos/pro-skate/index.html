@@ -7,7 +7,7 @@
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<meta name="description" content="Play the Pro Skate Controller demo in your browser: physics skateboarding with flip tricks, grinds, manuals, lip tricks and ragdoll bails in two skate parks, plus downhill on the Alpine Pass and the Forest Road with hand-down slides, drifts, the air brake, real cloth, road users and a Traffic Run, and Toon and Comic Ink looks. A Unity asset by RageRun Games.">
+<meta name="description" content="Play the Pro Skate Controller demo in your browser: physics skateboarding with flip tricks, grinds, manuals, lip tricks and ragdoll bails in two skate parks, plus downhill on the Alpine Pass and the Forest Road with hand-down slides, drifts, the air brake, real cloth, road users and a Traffic Run, race day with a start grid, rivals, a podium and results, and Toon and Comic Ink looks. A Unity asset by RageRun Games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -113,17 +113,17 @@
     errorBox.style.display = "block";
   }
   const config = {
-    dataUrl: "Build/pro-skate.data.unityweb?v=15",
-    frameworkUrl: "Build/pro-skate.framework.js.unityweb?v=15",
-    codeUrl: "Build/pro-skate.wasm.unityweb?v=15",
+    dataUrl: "Build/pro-skate.data.unityweb?v=16",
+    frameworkUrl: "Build/pro-skate.framework.js.unityweb?v=16",
+    codeUrl: "Build/pro-skate.wasm.unityweb?v=16",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "RageRun Games",
     productName: "Pro Skate Controller",
-    productVersion: "1.5",
+    productVersion: "1.6",
     showBanner: showBanner,
   };
   const script = document.createElement("script");
-  script.src = "Build/pro-skate.loader.js?v=15";
+  script.src = "Build/pro-skate.loader.js?v=16";
   script.onload = () => {
     createUnityInstance(canvas, config, (p) => {
       document.getElementById("bar").style.width = (100 * p) + "%";
