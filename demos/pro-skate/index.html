@@ -113,9 +113,9 @@
     errorBox.style.display = "block";
   }
   const config = {
-    dataUrl: "Build/pro-skate.data.unityweb?v=16",
-    frameworkUrl: "Build/pro-skate.framework.js.unityweb?v=16",
-    codeUrl: "Build/pro-skate.wasm.unityweb?v=16",
+    dataUrl: "Build/pro-skate.data.unityweb?v=161",
+    frameworkUrl: "Build/pro-skate.framework.js.unityweb?v=161",
+    codeUrl: "Build/pro-skate.wasm.unityweb?v=161",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "RageRun Games",
     productName: "Pro Skate Controller",
@@ -123,7 +123,7 @@
     showBanner: showBanner,
   };
   const script = document.createElement("script");
-  script.src = "Build/pro-skate.loader.js?v=16";
+  script.src = "Build/pro-skate.loader.js?v=161";
   script.onload = () => {
     createUnityInstance(canvas, config, (p) => {
       document.getElementById("bar").style.width = (100 * p) + "%";
