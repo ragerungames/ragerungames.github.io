@@ -64,6 +64,11 @@ window.RR_CATALOG = {
   ],
 
   assets: [
+    { slug: "ultimate-flying-system", trailer: "JHjS4E1XCaQ", loop: "loops/ultimate-flying-system.mp4", name: "Ultimate Flying System: Flight Controllers and Creators", short: "Ultimate Flying System",
+      blurb: "Planes, helicopters, a UFO, jetpacks and gliders on one set of controls.",
+      tags: ["Craft Creator", "10+ Craft"], price: 49.99, sale: { price: 24.99 },
+      launch: "2026-12-16", cat: "flight", creator: true, id: null /* set the new Asset Store package number once live */, img: 1, demo: "demos/ultimate-flying-system/", icon: "drone" },
+
     { slug: "shorts-maker", trailer: "ek4n15m5cbE", loop: "loops/shorts-maker.mp4", name: "Shorts Maker for Unity: Record, Cut & Export Vertical Videos in the Editor", short: "Shorts Maker for Unity",
       blurb: "Record your game, cut vertical Shorts and export them, all inside Unity.",
       tags: ["Video Editor", "Shorts"], price: 19.99, sale: { price: 9.99 },
