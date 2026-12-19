@@ -592,7 +592,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
   </div>
 </footer>
 
-<script src="assets/catalog.js?v=20261215"></script>
+<script src="assets/catalog.js?v=20261219"></script>
 <script>
 (() => {
   /* ---------- Affiliate setup ---------- */
@@ -670,7 +670,12 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
   }
   const leftText = (n) => n === 0 ? "last day" : n === 1 ? "1 day left" : n + " days left";
   const money = (n) => "$" + Number(n).toFixed(2);
-  const imgSrc = (a) => a.img ? "card-" + a.slug + ".webp?v=" + a.img : "";
+  /* key = Asset Store key image (same picture as the store); the local card-<slug>.webp is the fallback */
+  const KEY_CDN = "https://assetstorev1-prd-cdn.unity3d.com/key-image/";
+  const hasImg = (a) => !!(a.key || a.img);
+  const localSrc = (a) => a.img ? "card-" + a.slug + ".webp?v=" + a.img : "";
+  const imgSrc = (a) => a.key ? KEY_CDN + a.key : localSrc(a);
+  const fallbackSrc = (a) => a.key ? (localSrc(a) || a.local || "") : (a.local || "");
   const engineOf = (a) => a.engine === "unreal" ? "unreal" : "unity";
   const hrefOf = (a) => engineOf(a) === "unreal" ? (a.fab || "https://www.fab.com/") : a.id ? pkg(a.id) : storeUrl;
   const storeName = (a) => engineOf(a) === "unreal" ? "Fab" : "Asset Store";
@@ -701,7 +706,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
     const pick = pickFeatured();
     if (!pick) { feat.hidden = true; feat.innerHTML = ""; return; }
     const a = pick.a, s = saleOf(a), href = hrefOf(a);
-    const art = a.img ? `<img src="${imgSrc(a)}" alt="" width="420" height="280">` : (ICONS[a.icon] || "");
+    const art = hasImg(a) ? `<img src="${imgSrc(a)}" alt="" width="420" height="280">` : (ICONS[a.icon] || "");
     feat.innerHTML = `<div class="wrap">
       <a class="feat-art" href="${href}" target="_blank" rel="noopener sponsored" data-track="featured-${a.slug}" aria-hidden="true" tabindex="-1">${art}</a>
       <div class="feat-text">
@@ -728,7 +733,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     track.innerHTML = list.map((a, i) => {
       const href = hrefOf(a), s = saleOf(a);
-      const poster = a.img ? imgSrc(a) : "";
+      const poster = hasImg(a) ? imgSrc(a) : "";
       const media = a.loop && !still
         ? `<video muted loop playsinline preload="none" ${poster ? `poster="${poster}"` : ""} data-src="${a.loop}" aria-label="${esc(a.short)} gameplay loop"></video>
            <button class="sc-ctl sc-pause" type="button" aria-label="Pause video">&#10074;&#10074;</button>`
@@ -823,8 +828,8 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
     grid.innerHTML = list.map((a) => {
       const s = saleOf(a), href = hrefOf(a);
       const badges = engHtml(a);
-      const art = a.img
-        ? `<div class="card-art has-img">${badges}<img src="${imgSrc(a)}" data-local="${a.local || ""}" data-icon="${a.icon}" alt="${esc(a.short)} cover image" width="420" height="280" loading="lazy"></div>`
+      const art = hasImg(a)
+        ? `<div class="card-art has-img">${badges}<img src="${imgSrc(a)}" data-local="${fallbackSrc(a)}" data-icon="${a.icon}" alt="${esc(a.short)} cover image" width="420" height="280" loading="lazy"></div>`
         : `<div class="card-art">${badges}${ICONS[a.icon] || ""}</div>`;
       const demo = a.demo ? `<a class="demo" href="${a.demo}" target="_blank" rel="noopener">Play demo<span class="vc" data-slug="${a.demo.split("/")[1]}"></span></a>` : "";
       const docs = a.docs ? `<a class="docs" href="${a.docs}" target="_blank" rel="noopener" data-track="docs-${a.slug}">${esc(a.docsLabel || "Quick Start")}</a>` : "";
