@@ -68,7 +68,7 @@ window.RR_CATALOG = {
     { slug: "comedy-sound-synth-unity", trailer: "0vAIwwxMT6U", loop: "loops/comedy-sound-synth-unity.mp4", key: "4c604f4f-a88e-4cc5-9ee4-692bc579dd40.jpg", name: "Comedy Sound Synth: Cartoon SFX Designer & 294 Sounds", short: "Comedy Sound Synth",
       blurb: "Design cartoon boings, bonks and splats inside Unity, plus 294 ready sounds.",
       tags: ["Sound Designer", "294 sounds"], price: 19.99, sale: { price: 9.99 },
-      launch: "2026-12-19", cat: "action", creator: true, id: 427026, img: null, demo: "demos/comedy-sound-synth-unity/", icon: "ball" },
+      launch: "2026-12-19", cat: "action", creator: true, id: 427026, img: null, demo: "demos/comedy-sound-synth/", icon: "ball" },
 
     { slug: "ultimate-flying-system", key: "04af24f4-76c4-4977-a912-d28aef1da7b7.jpg", trailer: "JHjS4E1XCaQ", loop: "loops/ultimate-flying-system.mp4", name: "Ultimate Flying System: Flight Controllers and Creators", short: "Ultimate Flying System",
       blurb: "Planes, helicopters, a UFO, jetpacks and gliders on one set of controls.",

@@ -6,7 +6,8 @@
   "use strict";
   const A = () => window.CSApp;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const DEMO = !!window.CS_DEMO;
+  const DEMO = !!window.CS_DEMO && !window.CS_DEMO.allOpen;   // the open demo gets the full tour
+  const NOSAVE = !!(window.CS_DEMO && window.CS_DEMO.noExport);
 
   const STEPS = [
     { title: "Welcome to Comedy Sound Synth!", text: DEMO
@@ -22,7 +23,9 @@
     { sel: ".transport", title: "5. Happy accidents", text: "Randomize (R) rolls new values, Mutate (M) makes it a bit different, Variation (V) is the same sound, a new take. Ctrl+Z undoes anything.", side: "bottom" },
     { sel: ".card.layers", title: "6. Stack sounds", text: "Layers put up to 4 sounds into one: a boing, a thud and a squeak make a perfect landing.", side: "bottom" },
     { sel: "#fxLooks", title: "7. Effects", text: "One-click looks (Chipmunk, Giant, Robot, Haunted...) or set each effect yourself. They work on the whole sound.", side: "left" },
-    { sel: ".card.save", title: "8. Save", text: DEMO
+    { sel: ".card.save", title: "8. Save", text: NOSAVE
+        ? "Saving is the one thing locked in this free demo. The full version (Unity or Windows) saves WAV, OGG or MP3 with ready-made settings for every engine."
+        : DEMO
         ? "Save downloads the sound as a WAV. Use it in any game or video: royalty-free, no credit needed."
         : "Ctrl+S saves the sound. Format... picks WAV, OGG or MP3 and has ready-made settings for Unity, Godot, Unreal, GameMaker, web games and video.", side: "top" },
     { sel: "nav.pages", title: DEMO ? "9. More in the full app" : "9. Three more pages", text: DEMO

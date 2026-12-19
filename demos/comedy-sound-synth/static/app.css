@@ -409,13 +409,14 @@ button.rec.on { background: #ff4d6d; color: #fff; border-color: #ff4d6d; animati
 .modal .up-list { margin: 8px 0 4px; padding-left: 18px; line-height: 1.6; }
 body.demo #btnOpen, body.demo .proj-wrap, body.demo #btnAddOwn, body.demo .var-group, body.demo .folder-row, body.demo #folderLbl { display: none !important; }
 body.demo nav.pages .page { white-space: nowrap; }
-body.demo nav.pages .page:not([data-page="designer"])::after { content: "\1F512"; margin-left: 5px; font-size: 10px; opacity: .8; }
+body.demo:not(.open) nav.pages .page:not([data-page="designer"])::after { content: "\1F512"; margin-left: 5px; font-size: 10px; opacity: .8; }
 body.demo #status { display: none; }
 .demo-bar { display: none; }
 body.demo .demo-bar { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .demo-bar .pill { font-size: 11px; font-weight: 700; color: #241a00; background: var(--accent); border-radius: 6px; padding: 2px 8px; }
 .demo-bar a.buy { color: #2a0614; background: var(--pink); border-radius: 9px; padding: 7px 13px; font-weight: 700; text-decoration: none; }
 .demo-bar a.buy:hover { filter: brightness(1.08); }
+.demo-bar a.buy.alt { color: var(--text, #eceff4); background: transparent; border: 1px solid currentColor; opacity: .9; }
 .demo-note { display: none; }
 body.demo .demo-note { display: block; }
 

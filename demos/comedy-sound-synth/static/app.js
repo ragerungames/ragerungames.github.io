@@ -17,7 +17,8 @@
   const newSeed = () => 1 + Math.floor(Math.random() * 99998);
   // Round 9: the free web demo (dev\webdemo) sets window.CS_DEMO = { types: [...], buy, page }: other types are locked
   const DEMO = window.CS_DEMO || null;
-  const demoOk = (key) => !DEMO || DEMO.types.includes(key);
+  const demoOk = (key) => !DEMO || !!DEMO.allOpen || DEMO.types.includes(key);
+  let lockedAt = 0;                  // web demo: saving is locked; hides the "Couldn't save" toast after the notice
 
   let cfg = { saveFolder: "", autoPlay: true };
   let page = "designer";
@@ -33,6 +34,10 @@
 
   // ------------------------------------------------------------------ server
   async function api(path, body, raw) {
+    if (DEMO && DEMO.noExport && /^\/api\/(save|pack\/begin|pick)/.test(path)) {
+      lockedAt = Date.now(); upsell(/^\/api\/pick/.test(path) ? "Using your own files" : "Saving and exporting");
+      throw new Error("That is in the full version");
+    }
     const opt = body === undefined ? {} : {
       method: "POST", body: raw ? body : JSON.stringify(body),
       headers: { "Content-Type": raw ? "audio/wav" : "application/json" },
@@ -56,6 +61,7 @@
   // ------------------------------------------------------------------ messages
   let toastTimer = 0;
   function toast(msg, bad) {
+    if (bad && Date.now() - lockedAt < 2000) return;
     const t = $("toast");
     t.textContent = msg;
     t.classList.toggle("bad", !!bad);
@@ -1111,7 +1117,7 @@
 
   function showPage(p) {
     if (p === page) return;
-    if (DEMO && p !== "designer") { upsell({ library: "The Library", gag: "The Gag Builder", board: "The Soundboard" }[p] || "That"); return; }
+    if (DEMO && !DEMO.allOpen && p !== "designer") { upsell({ library: "The Library", gag: "The Gag Builder", board: "The Soundboard" }[p] || "That"); return; }
     page = p;
     document.body.dataset.page = p;
     document.querySelectorAll("nav.pages .page").forEach((b) => b.classList.toggle("on", b.dataset.page === p));
@@ -1189,9 +1195,9 @@
   function demoAbout() {
     const d = DEMO;
     const done = modal(`<h2>Comedy Sound Synth</h2>
-      <p class="muted">Free web demo · ${d.types.length} of 42 sound types. Cartoon sound effects you design yourself.</p>
-      <div class="kv"><span>Your sounds</span><span>Royalty-free, commercial use OK, no credit needed. Save downloads a WAV.</span>
-        <span>Full app</span><span><a data-url="${esc(d.buy)}">${esc(d.buy.replace(/^https:\/\//, ""))}</a> (Windows)</span>
+      <p class="muted">Free web demo · ${d.allOpen ? "everything open, saving in the full version" : d.types.length + " of 42 sound types"}. Cartoon sound effects you design yourself.</p>
+      <div class="kv"><span>Your sounds</span><span>Royalty-free, commercial use OK, no credit needed.${d.noExport ? " Saving is in the full version." : " Save downloads a WAV."}</span>
+        <span>Full version</span><span>${d.unity ? `<a data-url="${esc(d.unity)}">Unity Asset Store</a> · ` : ""}<a data-url="${esc(d.buy)}">Windows app</a></span>
         <span>Support</span><span><a data-url="mailto:support@ragerungames.com">support@ragerungames.com</a> · <a data-url="https://discord.gg/kj8D8kwttZ">Discord</a></span></div>
       <div class="keys"><kbd>Space</kbd><span>Play / stop</span><kbd>R</kbd><span>Randomize</span><kbd>M</kbd><span>Mutate (a bit different)</span>
         <kbd>V</kbd><span>Variation (new take)</span><kbd>X</kbd><span>Flip A / B</span><kbd>Ctrl+Z</kbd><span>Undo</span><kbd>Ctrl+S</kbd><span>Save WAV</span></div>
@@ -1283,6 +1289,13 @@
   /** Web demo: what a locked part does, and where to get the full app. */
   function upsell(what) {
     const d = DEMO || {};
+    if (d.allOpen) {
+      return modal(`<h2>${esc(what)} is in the full version</h2>
+        <p>Everything in this free demo works: all 42 sound types, 168 presets, the Library of 294 sounds, the Gag Builder and the Soundboard. Saving your sounds and bringing in your own files need the full version.</p>
+        <p>Get it for <b>Unity</b> (works inside the editor) or as a <b>Windows app</b> for any engine. Your sounds are royalty-free.</p>`,
+        [{ label: "Keep playing", value: "" }, { label: "Windows app", value: d.buy }, { label: "Unity Asset Store", primary: true, value: d.unity }])
+        .then((u) => { if (u) window.open(u, "_blank", "noopener"); });
+    }
     return modal(`<h2>${esc(what)} is in the full app</h2>
       <p>This free demo has ${d.types ? d.types.length : 4} of the 42 sound types. <b>RageRun Comedy Sound Synth</b> for Windows has:</p>
       <ul class="up-list"><li>42 sound types and 168 presets</li><li>A Library of 294 finished sounds, favourites and collections</li>
@@ -1355,6 +1368,7 @@
     waveMouse();
     if (!DEMO) dropSupport();
     if (DEMO) document.body.classList.add("demo");
+    if (DEMO && DEMO.allOpen) document.body.classList.add("open");
     window.addEventListener("resize", () => { drawWave(); drawAdvanced(); });
     refreshAll();
     histButtons();

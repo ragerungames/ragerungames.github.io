@@ -8,7 +8,7 @@
 <meta property="og:description" content="Free web demo of RageRun Comedy Sound Synth: design cartoon sound effects in your browser. Boings, bonks, slide whistles and gibberish voices, with sliders, layers and effects. Royalty-free WAV downloads.">
 <meta property="og:url" content="https://ragerungames.com/demos/comedy-sound-synth/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/app.css?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231b2044%22/%3E%3Ccircle cx=%2216%22 cy=%229%22 r=%225%22 fill=%22%23FF6FA8%22/%3E%3Cpath d=%22M10 16h12M10 20h12M10 24h12%22 stroke=%22%23FFC93C%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 </head>
 <body data-page="designer" class="demo">
@@ -28,7 +28,7 @@
     <button id="btnRedo" class="icon" title="Redo (Ctrl+Y)" disabled>&#8631;</button>
   </div>
   <div class="spacer"></div>
-  <div class="demo-bar"><span class="pill">FREE WEB DEMO</span><a class="buy" href="https://ragerungames.com/comedy-sound-synth/" target="_blank" rel="noopener">Get the full app</a></div>
+  <div class="demo-bar"><span class="pill">FREE WEB DEMO</span><a class="buy alt" href="https://ragerungames.com/comedy-sound-synth/" target="_blank" rel="noopener">Windows app</a><a class="buy" href="https://assetstore.unity.com/packages/slug/427026?aid=1101l3IyVT" target="_blank" rel="noopener sponsored">Get it for Unity</a></div>
   <span id="status" class="muted"></span>
   <div class="proj-wrap">
     <button id="btnProject" class="ghost proj-btn" title="Projects: keep everything you're working on in one file (Ctrl+Shift+S saves it)"><span class="ic">&#128193;</span><span id="projName">Untitled project</span><span id="projDirty" class="dirty hidden" title="Changes since the project was saved">&#9679;</span><span class="caret">&#9662;</span></button>
@@ -273,16 +273,16 @@
 <div id="modal" class="modal hidden"><div class="box"><div id="modalBody"></div><div id="modalButtons" class="buttons"></div></div></div>
 <div id="toast" class="toast hidden"></div>
 
-<script>window.CS_DEMO = {"types": ["Boing", "Bonk", "SlideWhistle", "Babble"], "buy": "https://ragerungames.com/comedy-sound-synth/?utm_source=webdemo", "version": "1.0.0"}; window.CS_STATIC = "static/";</script>
+<script>window.CS_DEMO = {"types": ["Boing", "Bonk", "SlideWhistle", "Babble"], "buy": "https://ragerungames.com/comedy-sound-synth/?utm_source=webdemo", "version": "1.0.0", "allOpen": true, "noExport": true, "unity": "https://assetstore.unity.com/packages/slug/427026?aid=1101l3IyVT"}; window.CS_STATIC = "static/";</script>
 <script src="static/demo.js"></script>
 <script src="static/synth.js"></script>
 <script src="static/fx.js"></script>
 <script src="static/library.js"></script>
 <script src="static/export.js"></script>
-<script src="static/app.js"></script>
+<script src="static/app.js?v=2"></script>
 <script src="static/library-page.js"></script>
 <script src="static/gag.js"></script>
 <script src="static/board.js"></script>
-<script src="static/tour.js"></script>
+<script src="static/tour.js?v=2"></script>
 </body>
 </html>
