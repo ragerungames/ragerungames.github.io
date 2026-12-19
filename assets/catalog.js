@@ -65,7 +65,7 @@ window.RR_CATALOG = {
   ],
 
   assets: [
-    { slug: "comedy-sound-synth-unity", key: "4c604f4f-a88e-4cc5-9ee4-692bc579dd40.jpg", name: "Comedy Sound Synth: Cartoon SFX Designer & 294 Sounds", short: "Comedy Sound Synth",
+    { slug: "comedy-sound-synth-unity", trailer: "0vAIwwxMT6U", loop: "loops/comedy-sound-synth-unity.mp4", key: "4c604f4f-a88e-4cc5-9ee4-692bc579dd40.jpg", name: "Comedy Sound Synth: Cartoon SFX Designer & 294 Sounds", short: "Comedy Sound Synth",
       blurb: "Design cartoon boings, bonks and splats inside Unity, plus 294 ready sounds.",
       tags: ["Sound Designer", "294 sounds"], price: 19.99, sale: { price: 9.99 },
       launch: "2026-12-19", cat: "action", creator: true, id: 427026, img: null, demo: "demos/comedy-sound-synth-unity/", icon: "ball" },
