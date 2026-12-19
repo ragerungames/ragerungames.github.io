@@ -592,7 +592,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
   </div>
 </footer>
 
-<script src="assets/catalog.js?v=20261219c"></script>
+<script src="assets/catalog.js?v=20261219d"></script>
 <script>
 (() => {
   /* ---------- Affiliate setup ---------- */
@@ -896,6 +896,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
               <a class="btn btn-primary" data-track="${t.track}-buy" href="${t.buy}" target="_blank" rel="noopener">${esc(t.buyLabel || "Buy")}<span class="vc" data-key="${t.track}-buy"></span></a>
               ${t.page ? `<a class="btn" data-track="${t.track}-page" href="${t.page}">Tool page &rarr;<span class="vc" data-key="${t.track}-page"></span></a>` : ""}
+              ${t.demo ? `<a class="btn demo" data-track="${t.track}-demo" href="${t.demo}" target="_blank" rel="noopener">Play demo</a>` : ""}
             </div>
           </div>
         </article>`).join("");

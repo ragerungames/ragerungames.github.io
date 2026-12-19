@@ -28,6 +28,7 @@
    trailer   YouTube video id: adds a "Trailer" button on the carousel slide
    priceNote optional small text after the price (e.g. Fab licence prices)
    docs      optional docs / Quick Start page link (button), docsLabel for its text
+   (tools) demo  optional web demo folder: adds a "Play demo" button on the tool card
    storeLabel / itch / itchLabel  optional: store button text, and a second button to the itch.io version
 
    FEATURED: the strip under the header. A launch is featured for its first 7 days automatically.
@@ -55,7 +56,7 @@ window.RR_CATALOG = {
       blurb: "Cartoon sound effects you design yourself: boings, bonks, splats, layers, effects and 294 ready sounds.",
       price: 14.99, platform: "runs on your PC", img: "tool-comedy-sound-synth.webp",
       alt: "Comedy Sound Synth: the sound type list next to the title",
-      buy: "https://ragerun.itch.io/comedy-sound-synth", buyLabel: "Buy on itch.io", page: "comedy-sound-synth/",
+      buy: "https://ragerun.itch.io/comedy-sound-synth", buyLabel: "Buy on itch.io", page: "comedy-sound-synth/", demo: "demos/comedy-sound-synth/",
       live: "2026-11-23" /* launched 23 Nov 2026 (itch.io page Public) */ },
     { slug: "canvas", name: "RageRun Canvas", track: "rrc",
       blurb: "Store images, capsules, thumbnails and key art for your game: layout ideas, effects, game-style text and every platform size.",
