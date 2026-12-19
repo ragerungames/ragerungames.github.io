@@ -100,17 +100,17 @@
     errorBox.style.display = "block";
   }
   const config = {
-    frameworkUrl: "Build/ultimate-flying-system.framework.js.unityweb?v=20261215a",
-    dataUrl: "Build/ultimate-flying-system.data.unityweb?v=20261215a",
-    codeUrl: "Build/ultimate-flying-system.wasm.unityweb?v=20261215a",
+    frameworkUrl: "Build/ultimate-flying-system.framework.js.unityweb?v=20261219a",
+    dataUrl: "Build/ultimate-flying-system.data.unityweb?v=20261219a",
+    codeUrl: "Build/ultimate-flying-system.wasm.unityweb?v=20261219a",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "RageRun Games",
     productName: "Ultimate Flying System",
-    productVersion: "1.0",
+    productVersion: "1.1",
     showBanner: showBanner,
   };
   const script = document.createElement("script");
-  script.src = "Build/ultimate-flying-system.loader.js?v=20261215a";
+  script.src = "Build/ultimate-flying-system.loader.js?v=20261219a";
   script.onload = () => {
     createUnityInstance(canvas, config, (p) => {
       document.getElementById("bar").style.width = (100 * p) + "%";
