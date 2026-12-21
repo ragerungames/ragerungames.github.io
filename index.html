@@ -685,6 +685,8 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const priceHtml = (a, s) => a.price == null
     ? `<div class="price"><span class="ask">Price on ${storeName(a)}</span></div>`
+    : a.price === 0
+    ? `<div class="price"><b>Free</b></div>`
     : s
     ? `<div class="price"><b>${money(s.price)}</b><s>${money(a.price)}</s><span class="off">-${s.pct}% &middot; ${leftText(s.left)}</span></div>`
     : `<div class="price"><b>${money(a.price)}</b>${a.priceNote ? `<span class="note">${esc(a.priceNote)}</span>` : ""}</div>`;
@@ -728,7 +730,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
     if (!box) return;
     const bySlug = (k) => ASSETS.find((a) => a.slug === k);
     let list = (CATALOG.showcase || []).map(bySlug).filter(Boolean);
-    if (!list.length) list = ASSETS.filter((a) => engineOf(a) === "unity").sort((x, y) => y.released.localeCompare(x.released)).slice(0, 5);
+    if (!list.length) list = ASSETS.filter((a) => engineOf(a) === "unity" && a.showcase !== false).sort((x, y) => y.released.localeCompare(x.released)).slice(0, 5);
     if (!list.length) { box.hidden = true; return; }
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     track.innerHTML = list.map((a, i) => {
