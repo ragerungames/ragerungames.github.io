@@ -67,10 +67,10 @@ window.RR_CATALOG = {
   ],
 
   assets: [
-    { slug: "ragerun-mascot-platformer", trailer: "6nvGubytgek", name: "RageRun Mascot Platformer Controller", short: "RageRun Mascot Platformer",
+    { slug: "ragerun-mascot-platformer", trailer: "jk_--U8iwko", loop: "loops/ragerun-mascot-platformer.mp4", name: "RageRun Mascot Platformer Controller", short: "RageRun Mascot Platformer",
       blurb: "Free 3D platformer controller: double jump, wall jump, ground pound and ledges.",
       tags: ["Free", "Platformer"], price: 0,
-      released: "2026-12-21", showcase: false /* no Featured carousel slide */, cat: "action", id: 448960, img: 1, demo: "demos/ragerun-mascot-platformer/", icon: "ball" },
+      released: "2026-12-21", cat: "action", id: 448960, img: 1, demo: "demos/ragerun-mascot-platformer/", icon: "ball" },
 
     { slug: "comedy-sound-synth-unity", trailer: "0vAIwwxMT6U", loop: "loops/comedy-sound-synth-unity.mp4", key: "4c604f4f-a88e-4cc5-9ee4-692bc579dd40.jpg", name: "Comedy Sound Synth: Cartoon SFX Designer & 294 Sounds", short: "Comedy Sound Synth",
       blurb: "Design cartoon boings, bonks and splats inside Unity, plus 294 ready sounds.",
