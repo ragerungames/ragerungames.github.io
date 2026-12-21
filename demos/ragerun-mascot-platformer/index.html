@@ -78,6 +78,31 @@
 <script>
   if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) document.getElementById("mobile-note").style.display = "block";
   const canvas = document.getElementById("unity-canvas");
+  // Some embedded browsers deny pointer lock even after a click. Keep keyboard
+  // and gamepad control available and retry only on a new user gesture.
+  if (canvas.requestPointerLock) {
+    const requestLock = canvas.requestPointerLock.bind(canvas);
+    let denied = false;
+    const hint = document.createElement("span");
+    hint.setAttribute("role", "status");
+    document.querySelector(".note").prepend(hint);
+    const rejectLock = (error) => {
+      if (!(error instanceof DOMException)) throw error;
+      denied = true;
+      hint.textContent = "Mouse capture unavailable. Keyboard and gamepad controls still work. ";
+    };
+    canvas.addEventListener("pointerdown", () => { denied = false; });
+    document.addEventListener("pointerlockchange", () => {
+      if (document.pointerLockElement === canvas) hint.textContent = "";
+    });
+    canvas.requestPointerLock = (...args) => {
+      if (denied) return;
+      try {
+        const result = requestLock(...args);
+        return result && result.catch(rejectLock);
+      } catch (error) { rejectLock(error); }
+    };
+  }
   const errorBox = document.getElementById("error");
   function showBanner(msg, type) {
     if (type !== "error") return;
@@ -91,7 +116,8 @@
     streamingAssetsUrl: "StreamingAssets",
     companyName: "RageRun Games",
     productName: "RageRun Mascot Platformer Controller",
-    productVersion: "1.0.0",
+    productVersion: "1.0.1",
+    autoSyncPersistentDataPath: true,
     showBanner: showBanner,
   };
   const script = document.createElement("script");
