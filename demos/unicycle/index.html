@@ -104,12 +104,12 @@
     errorBox.style.display = "block";
   }
   const config = {
-    dataUrl: "Build/unicycle.data.unityweb",
-    frameworkUrl: "Build/unicycle.framework.js.unityweb",
+    dataUrl: "Build/unicycle.data.unityweb?v=1.1-20261221-2100",
+    frameworkUrl: "Build/unicycle.framework.js.unityweb?v=1.1-20261221-2100",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "RageRun Games",
     productName: "Unicycle Controller",
-    productVersion: "1.0",
+    productVersion: "1.1",
     showBanner: showBanner,
   };
   // The code file is stored in two parts (GitHub's upload limit); join them before starting.
@@ -122,10 +122,10 @@
     return URL.createObjectURL(new Blob(parts, { type: "application/octet-stream" }));
   }
   const script = document.createElement("script");
-  script.src = "Build/unicycle.loader.js";
+  script.src = "Build/unicycle.loader.js?v=1.1-20261221-2100";
   script.onload = async () => {
     try {
-      config.codeUrl = await joinParts(["Build/unicycle.wasm.part1.unityweb", "Build/unicycle.wasm.part2.unityweb"]);
+      config.codeUrl = await joinParts(["Build/unicycle.wasm.part1.unityweb?v=1.1-20261221-2100", "Build/unicycle.wasm.part2.unityweb?v=1.1-20261221-2100"]);
     } catch (e) { showBanner(String(e.message || e), "error"); return; }
     createUnityInstance(canvas, config, (p) => {
       document.getElementById("bar").style.width = (100 * p) + "%";
