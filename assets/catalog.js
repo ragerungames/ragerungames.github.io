@@ -67,6 +67,11 @@ window.RR_CATALOG = {
   ],
 
   assets: [
+    { slug: "urban-rides-controller", trailer: "ZlfIqFYcibQ", loop: "loops/urban-rides-controller.mp4", name: "Urban Rides Controller – Scooter, BMX & Hover Rides", short: "Urban Rides Controller",
+      blurb: "Scooter, BMX, motorbike and hover rides in city, road and forest.",
+      tags: ["Park Builder", "16 riders"], price: 39.99, sale: { price: 19.99 },
+      launch: "2026-12-27", cat: "ground", creator: true, id: null /* set to the store package number once the page is live */, img: 1, demo: "demos/urban-rides-controller/", icon: "scooter" },
+
     { slug: "ragerun-mascot-platformer", trailer: "jk_--U8iwko", loop: "loops/ragerun-mascot-platformer.mp4", name: "RageRun Mascot Platformer Controller", short: "RageRun Mascot Platformer",
       blurb: "Free 3D platformer controller: double jump, wall jump, ground pound and ledges.",
       tags: ["Free", "Platformer"], price: 0,
