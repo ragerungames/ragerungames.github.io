@@ -12,6 +12,8 @@
              Launch sales are usually 14 days: ends = launch date + 14 (Wobbly 14 Nov -> 28 Nov).
    launch    "YYYY-MM-DD"  NEW ASSETS: the publish date. Sets released + live, the 14-day sale end (leave "ends" out)
              and the featured strip for launch week. launch: null = hidden until you set the date.
+   soon      "YYYY-MM-DD"  optional, with launch: from this day until launch the card shows with a COMING SOON tag and the
+             launch date (no price, store button or trailer). It switches to the launch look by itself on launch day.
    released  "YYYY-MM-DD"  sorts "Newest". NEW pill shows until 7 days after the sale ends (no sale: 21 days)
    live      "YYYY-MM-DD"  optional: the card stays hidden until this date (add a launch ahead of time)
    cat       ground | flight | balance | action    (category chips)
@@ -70,7 +72,7 @@ window.RR_CATALOG = {
     { slug: "urban-rides-controller", trailer: "ZlfIqFYcibQ", loop: "loops/urban-rides-controller.mp4", name: "Urban Rides Controller – Scooter, BMX & Hover Rides", short: "Urban Rides Controller",
       blurb: "Scooter, BMX, motorbike and hover rides in city, road and forest.",
       tags: ["Park Builder", "16 riders"], price: 39.99, sale: { price: 19.99 },
-      launch: "2026-12-27", cat: "ground", creator: true, id: null /* set to the store package number once the page is live */, img: 1, demo: "demos/urban-rides-controller/", icon: "scooter" },
+      soon: "2026-12-24", launch: "2026-12-27" /* release moved? change this date */, cat: "ground", creator: true, id: null /* set to the store package number once the page is live */, img: 1, demo: "demos/urban-rides-controller/", icon: "scooter" },
 
     { slug: "ragerun-mascot-platformer", trailer: "jk_--U8iwko", loop: "loops/ragerun-mascot-platformer.mp4", name: "RageRun Mascot Platformer Controller", short: "RageRun Mascot Platformer",
       blurb: "Free 3D platformer controller: double jump, wall jump, ground pound and ledges.",

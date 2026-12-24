@@ -305,6 +305,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
 .price b { font-size: 20px; font-weight: 700; }
 .price s { color: var(--muted); font-size: 14px; }
 .price .off { font-family: var(--f-mono); font-size: 11px; font-weight: 600; color: #fff; background: var(--good); padding: 3px 7px; border-radius: 6px; align-self: center; white-space: nowrap; }
+.meta .m-soon { background: var(--ink); border-color: var(--ink); color: var(--surface); font-weight: 600; }
 .meta .m-new { background: var(--orange); border-color: var(--orange); color: #fff; font-weight: 600; }
 .grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
 .eng { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; gap: 5px; pointer-events: none; }
@@ -592,7 +593,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
   </div>
 </footer>
 
-<script src="assets/catalog.js?v=20261227-urban2"></script>
+<script src="assets/catalog.js?v=20261224-urban3"></script>
 <script>
 (() => {
   /* ---------- Affiliate setup ---------- */
@@ -652,9 +653,13 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
     if (!("launch" in a)) return a;
     if (!a.launch) return Object.assign({}, a, { released: "9999-12-31", live: "9999-12-31" });
     const sale = a.sale ? Object.assign({ ends: addDays(a.launch, 14) }, a.sale) : a.sale;
-    return Object.assign({}, a, { released: a.launch, live: a.launch, sale });
+    return Object.assign({}, a, { released: a.launch, live: a.soon || a.launch, sale });
   }
   let T = today(), ASSETS = [];
+  /* soon: "YYYY-MM-DD" shows the card before launch day with a COMING SOON tag: no price, store button or trailer yet */
+  const isSoon = (a) => !!(a.soon && a.launch && parseDay(a.launch) > T);
+  const launchText = (a) => parseDay(a.launch).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+  const tagHtml = (a) => isSoon(a) ? '<span class="m-soon">COMING SOON</span>' : isNew(a) ? '<span class="m-new">NEW</span>' : "";
   const isLive = (a) => !a.live || parseDay(a.live) <= T;
   /* NEW pill: from release until 7 days after the launch sale ends (no sale: 21 days after release) */
   const isNew = (a) => {
@@ -663,7 +668,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
     return until >= 0;
   };
   function saleOf(a) {
-    if (!a.sale) return null;
+    if (!a.sale || isSoon(a)) return null;
     const left = Math.round((parseDay(a.sale.ends) - T) / DAY);
     if (left < 0) return null;
     return { price: a.sale.price, pct: Math.round((1 - a.sale.price / a.price) * 100), left };
@@ -683,7 +688,9 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
   const engHtml = (a) => `<div class="eng">${(a.platforms || [engineOf(a)]).map((p) => `<span class="e-${p}">${ENG[p] || esc(p)}</span>`).join("")}</div>`;
   const daysOld = (a) => Math.round((T - parseDay(a.released)) / DAY);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const priceHtml = (a, s) => a.price == null
+  const priceHtml = (a, s) => isSoon(a)
+    ? `<div class="price"><b>Coming ${launchText(a)}</b></div>`
+    : a.price == null
     ? `<div class="price"><span class="ask">Price on ${storeName(a)}</span></div>`
     : a.price === 0
     ? `<div class="price"><b>Free</b></div>`
@@ -699,7 +706,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
   function pickFeatured() {
     const f = (CATALOG.featured || []).find((f) => parseDay(f.from) <= T && T <= parseDay(f.until) && ASSETS.some((a) => a.slug === f.slug));
     if (f) return { a: ASSETS.find((a) => a.slug === f.slug), eyebrow: f.eyebrow || "Featured" };
-    const week = ASSETS.filter((a) => a.launch && Math.round((T - parseDay(a.launch)) / DAY) <= 6).sort((x, y) => y.launch.localeCompare(x.launch));
+    const week = ASSETS.filter((a) => a.launch && !isSoon(a) && Math.round((T - parseDay(a.launch)) / DAY) <= 6).sort((x, y) => y.launch.localeCompare(x.launch));
     if (week.length) return { a: week[0], eyebrow: "Launch week" };
     const onSale = ASSETS.filter(saleOf).sort((x, y) => y.released.localeCompare(x.released));
     return onSale.length ? { a: onSale[0], eyebrow: "Launch sale" } : null;
@@ -740,16 +747,16 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
         ? `<video muted loop playsinline preload="none" ${poster ? `poster="${poster}"` : ""} data-src="${a.loop}" aria-label="${esc(a.short)} gameplay loop"></video>
            <button class="sc-ctl sc-pause" type="button" aria-label="Pause video">&#10074;&#10074;</button>`
         : (poster ? `<img src="${poster}" alt="${esc(a.short)}" loading="lazy">` : "");
-      const trailer = a.trailer ? `<a class="sc-ctl sc-trailer" href="https://youtu.be/${a.trailer}" target="_blank" rel="noopener" data-track="trailer-${a.slug}">&#9654; Trailer</a>` : "";
+      const trailer = a.trailer && !isSoon(a) ? `<a class="sc-ctl sc-trailer" href="https://youtu.be/${a.trailer}" target="_blank" rel="noopener" data-track="trailer-${a.slug}">&#9654; Trailer</a>` : "";
       return `<article class="sc-slide${i ? "" : " on"}" data-i="${i}" aria-roledescription="slide" aria-label="${i + 1} of ${list.length}: ${esc(a.short)}">
         <div class="sc-media">${media}${engHtml(a)}${trailer}</div>
         <div class="sc-info">
-          <div class="meta">${isNew(a) ? '<span class="m-new">NEW</span>' : ""}${a.tags.slice(0, 2).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+          <div class="meta">${tagHtml(a)}${a.tags.slice(0, 2).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
           <h3>${esc(a.short)}</h3>
           <p>${esc(a.blurb)}</p>
           ${priceHtml(a, s)}
           <div class="sc-btns card-actions">
-            <a class="buy" href="${href}" target="_blank" rel="noopener sponsored" data-track="showcase-${a.slug}">${esc(a.storeLabel || (engineOf(a) === "unreal" ? "Get it on Fab" : "Asset Store"))}</a>
+            ${isSoon(a) ? "" : `<a class="buy" href="${href}" target="_blank" rel="noopener sponsored" data-track="showcase-${a.slug}">${esc(a.storeLabel || (engineOf(a) === "unreal" ? "Get it on Fab" : "Asset Store"))}</a>`}
             ${a.demo ? `<a class="demo" href="${a.demo}" target="_blank" rel="noopener" data-track="showcase-demo-${a.slug}">Play demo</a>` : ""}
             ${a.itch ? `<a class="itch" href="${a.itch}" target="_blank" rel="noopener" data-track="showcase-itch-${a.slug}">${esc(a.itchLabel || "itch.io")}</a>` : ""}
           </div>
@@ -841,10 +848,10 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
         <div class="card-body">
           <h3 title="${esc(a.name)}">${esc(a.short)}</h3>
           <p class="blurb" title="${esc(a.blurb)}">${esc(a.blurb)}</p>
-          <div class="meta">${isNew(a) ? '<span class="m-new">NEW</span>' : ""}${a.tags.slice(0, 2).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+          <div class="meta">${tagHtml(a)}${a.tags.slice(0, isSoon(a) ? 1 : 2).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
           ${priceHtml(a, s)}
           <div class="card-actions">
-            <a class="buy" href="${href}" target="_blank" rel="noopener sponsored" data-track="store-${a.slug}">${esc(a.storeLabel || (engineOf(a) === "unreal" ? "Get it on Fab" : "Asset Store"))}<span class="vc" data-key="store-${a.slug}"></span></a>${demo}${docs}${itch}
+            ${isSoon(a) ? "" : `<a class="buy" href="${href}" target="_blank" rel="noopener sponsored" data-track="store-${a.slug}">${esc(a.storeLabel || (engineOf(a) === "unreal" ? "Get it on Fab" : "Asset Store"))}<span class="vc" data-key="store-${a.slug}"></span></a>`}${demo}${docs}${itch}
           </div>
         </div>
       </article>`;
@@ -878,7 +885,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
     document.getElementById("st-games-l").textContent = nGames === 1 ? "Steam game" : "Steam games";
     document.getElementById("st-games-wrap").hidden = nGames === 0;
     window.RR_DEMOS = [...new Set(ASSETS.filter((a) => a.demo).map((a) => a.demo.split("/")[1]))];
-    document.getElementById("st-live").textContent = ASSETS.length;
+    document.getElementById("st-live").textContent = ASSETS.filter((a) => !isSoon(a)).length;
     document.getElementById("st-demos").textContent = window.RR_DEMOS.length;
     document.getElementById("st-demos-wrap").hidden = window.RR_DEMOS.length === 0;
     document.getElementById("st-next").textContent = ROADMAP.length;
