@@ -95,6 +95,17 @@
   if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) document.getElementById("mobile-note").style.display = "block";
   const canvas = document.getElementById("unity-canvas");
   const errorBox = document.getElementById("error");
+  // Windows browsers can't build the forest sun rays (shadow lookups in a vertex shader) and drop the whole picture.
+  // The rays stay off on the web; everything else is unchanged. Not needed once the build itself leaves them out.
+  if (window.WebGL2RenderingContext) {
+    const proto = WebGL2RenderingContext.prototype, setSource = proto.shaderSource;
+    proto.shaderSource = function (shader, source) {
+      if (source.includes("gl_Position") && source.includes("textureLod(hlslcc_zcmp_MainLightShadowmapTexture"))
+        source = source.replace(/textureLod\(hlslcc_zcmp_MainLightShadowmapTexture, *\w+, *0\.0\)/g, "1.0");
+      return setSource.call(this, shader, source);
+    };
+  }
+  canvas.addEventListener("webglcontextlost", () => showBanner("The picture stopped. Please reload the page.", "error"));
   function showBanner(msg, type) {
     if (type !== "error") return;
     errorBox.textContent = msg;
