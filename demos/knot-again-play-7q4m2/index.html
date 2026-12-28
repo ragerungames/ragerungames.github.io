@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #0e1322; --panel: #141a2e; --line: #26304d; --ink: #f4f1ea; --muted: #a3abc2; --yellow: #ffc63d; --orange: #f2622e; }
+  :root { --bg: #0b0b0d; --panel: #151518; --line: #2b2a2e; --ink: #f6f5f4; --muted: #a5a3a6; --yellow: #ff5a5f; --orange: #e3000f; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
   a { color: inherit; }
@@ -127,7 +127,7 @@
   const BASE = "https://abacus.jasoncameron.dev", NS = "ragerungames-site", SLUG = "knot-again-preview";
   const box = document.getElementById("rr-visits");
   const part = (text, bg, radius) => { const s = document.createElement("span"); s.textContent = text; s.style.cssText = "display:inline-block;padding:5px 9px;background:" + bg + ";border-radius:" + radius; return s; };
-  const render = (n) => { box.textContent = ""; box.append(part(SLUG + " visits", "#141a2e", "4px 0 0 4px"), part(String(n), "#f2622e", "0 4px 4px 0")); };
+  const render = (n) => { box.textContent = ""; box.append(part(SLUG + " visits", "#151518", "4px 0 0 4px"), part(String(n), "#e3000f", "0 4px 4px 0")); };
   fetch(BASE + "/hit/" + NS + "/demo-" + SLUG, { cache: "no-store" }).then((r) => r.json()).then((d) => { if (typeof d.value === "number") render(d.value); }).catch(() => {});
   const KEY = "rr-visits-shown";
   const show = (on) => { box.style.display = on ? "block" : "none"; try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {} };

@@ -22,7 +22,7 @@
   --accent: #e8452f; --accent-ink: #fff; --accent2: #f5a400; --line: rgba(23,32,77,.12);
 }
 /* Games hub: neutral dark */
-.theme-hub { --bg: #10131c; --bg2: #171b27; --card: #1d2231; --accent: #f5b935; --accent-ink: #1d1406; --accent2: #8fd8ff; }
+.theme-hub { --bg: #0b0b0d; --bg2: #151518; --card: #1c1b1f; --ink: #f6f5f4; --muted: #a5a3a6; --accent: #e3000f; --accent-ink: #fff; --accent2: #ff5a5f; --line: rgba(255,255,255,.10); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
