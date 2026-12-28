@@ -294,6 +294,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
 /* ---- QOL round 1 (Nov 2026): compact cards, sale badge, featured strip ---- */
 .card-art { height: auto; aspect-ratio: 3 / 2; }
 .card-art.has-img .tag { left: 10px; right: auto; }
+.card-art .eng { top: auto; right: auto; bottom: 10px; left: 10px; }  /* the card title is at the top */
 .card-art .tag-sale, .card-art.has-img .tag-sale { left: auto; right: 10px; }
 .tag-sale { background: var(--good); color: #fff; z-index: 1; }
 .card-body { padding: 14px 16px 16px; gap: 8px; }
@@ -593,7 +594,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
   </div>
 </footer>
 
-<script src="assets/catalog.js?v=20261226-urban4"></script>
+<script src="assets/catalog.js?v=20261229-cards"></script>
 <script>
 (() => {
   /* ---------- Affiliate setup ---------- */
