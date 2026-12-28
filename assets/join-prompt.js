@@ -17,23 +17,23 @@
   if (!force && matchMedia && matchMedia("(display-mode: standalone)").matches) return;
 
   const css = `
-#rr-join{position:fixed;right:16px;bottom:16px;z-index:60;width:min(360px,calc(100vw - 32px));box-sizing:border-box;background:var(--surface,#fff);color:var(--ink,#141a2e);border:1px solid var(--line,#d9deea);border-radius:14px;padding:16px 16px 14px;box-shadow:0 10px 30px rgba(0,0,0,.28);font:14px/1.45 Inter,system-ui,sans-serif;transform:translateY(24px);opacity:0;transition:transform .35s ease,opacity .35s ease}
+#rr-join{position:fixed;right:16px;bottom:16px;z-index:60;width:min(360px,calc(100vw - 32px));box-sizing:border-box;background:var(--surface,#fff);color:var(--ink,#0b0b0d);border:1px solid var(--line,#dedbda);border-radius:14px;padding:16px 16px 14px;box-shadow:0 10px 30px rgba(0,0,0,.28);font:14px/1.45 Inter,system-ui,sans-serif;transform:translateY(24px);opacity:0;transition:transform .35s ease,opacity .35s ease}
 #rr-join.on{transform:none;opacity:1}
 @media (prefers-reduced-motion:reduce){#rr-join{transition:none}}
 #rr-join h2{margin:0 24px 4px 0;font-size:16px;font-weight:800}
-#rr-join p{margin:0 0 10px;color:var(--muted,#586079)}
+#rr-join p{margin:0 0 10px;color:var(--muted,#5d5a5e)}
 #rr-join form{display:flex;gap:8px}
-#rr-join input[type=email]{flex:1;min-width:0;box-sizing:border-box;font:inherit;color:inherit;background:var(--bg,#f3f5fa);border:1px solid var(--line,#d9deea);border-radius:9px;padding:9px 10px}
-#rr-join input[type=email]:focus{outline:2px solid var(--orange,#f2622e);outline-offset:1px}
-#rr-join button[type=submit]{font:inherit;font-weight:800;color:#fff;background:var(--orange,#f2622e);border:0;border-radius:9px;padding:9px 14px;cursor:pointer}
+#rr-join input[type=email]{flex:1;min-width:0;box-sizing:border-box;font:inherit;color:inherit;background:var(--bg,#f6f5f4);border:1px solid var(--line,#dedbda);border-radius:9px;padding:9px 10px}
+#rr-join input[type=email]:focus{outline:2px solid var(--orange,#e3000f);outline-offset:1px}
+#rr-join button[type=submit]{font:inherit;font-weight:800;color:#fff;background:var(--orange,#e3000f);border:0;border-radius:9px;padding:9px 14px;cursor:pointer}
 #rr-join button[type=submit][disabled]{opacity:.6;cursor:default}
-#rr-join .x{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--muted,#586079);font-size:20px;line-height:1;cursor:pointer}
-#rr-join .x:hover{background:var(--cobalt-soft,#e4e9fb);color:var(--ink,#141a2e)}
+#rr-join .x{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--muted,#5d5a5e);font-size:20px;line-height:1;cursor:pointer}
+#rr-join .x:hover{background:var(--cobalt-soft,#ebe8e7);color:var(--ink,#0b0b0d)}
 #rr-join .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
 #rr-join .msg{margin-top:8px;font-weight:600;display:none}
 #rr-join .msg.ok{display:block;color:var(--good,#1d8a55)}
 #rr-join .msg.bad{display:block;color:#d33}
-#rr-join .fine{margin-top:8px;font-size:12px;color:var(--muted,#586079)}
+#rr-join .fine{margin-top:8px;font-size:12px;color:var(--muted,#5d5a5e)}
 #rr-join .fine a{color:inherit}`;
 
   function build() {

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #0e1322; --panel: #141a2e; --line: #26304d; --ink: #f4f1ea; --muted: #a3abc2; --orange: #f2622e; --orange-ink: #d94e1c; }
+  :root { --bg: #0b0b0d; --panel: #151518; --line: #2b2a2e; --ink: #f6f5f4; --muted: #a5a3a6; --orange: #e3000f; --orange-ink: #b8000c; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
   a { color: inherit; }
@@ -38,7 +38,7 @@
   button:hover { border-color: var(--ink); }
   .note { color: var(--muted); font-size: 13px; margin-top: 10px; }
   .mobile-note { display: none; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; }
-  .rr-discord { display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; margin-top: 16px; padding: 14px 16px; background: linear-gradient(135deg, #1b2147, var(--panel)); border: 1px solid #3a4580; border-radius: 14px; }
+  .rr-discord { display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; margin-top: 16px; padding: 14px 16px; background: linear-gradient(135deg, #1f1e22, var(--panel)); border: 1px solid #3a383d; border-radius: 14px; }
   .rr-discord .d-ico { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; background: #5865f2; display: grid; place-items: center; }
   .rr-discord .d-text { flex: 1 1 220px; min-width: 0; }
   .rr-discord .d-text b { display: block; font-size: 16px; font-weight: 800; }
@@ -135,7 +135,7 @@
   const BASE = "https://abacus.jasoncameron.dev", NS = "ragerungames-site", SLUG = "abilityforge-3d";
   const box = document.getElementById("rr-visits");
   const part = (text, bg, radius) => { const s = document.createElement("span"); s.textContent = text; s.style.cssText = "display:inline-block;padding:5px 9px;background:" + bg + ";border-radius:" + radius; return s; };
-  const render = (n) => { box.textContent = ""; box.append(part(SLUG + " visits", "#141a2e", "4px 0 0 4px"), part(String(n), "#f2622e", "0 4px 4px 0")); };
+  const render = (n) => { box.textContent = ""; box.append(part(SLUG + " visits", "#151518", "4px 0 0 4px"), part(String(n), "#e3000f", "0 4px 4px 0")); };
   fetch(BASE + "/hit/" + NS + "/demo-" + SLUG, { cache: "no-store" }).then((r) => r.json()).then((d) => { if (typeof d.value === "number") render(d.value); }).catch(() => {});
   /* Click tracker for the "Get it on the Asset Store" button; the count shows under the same Shift + + + switch. */
   const buy = document.querySelector("a.buy");

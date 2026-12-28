@@ -63,7 +63,7 @@ window.RR_CATALOG = {
       live: "2026-11-23" /* launched 23 Nov 2026 (itch.io page Public) */ },
     { slug: "canvas", name: "RageRun Canvas", track: "rrc",
       blurb: "Store images, capsules, thumbnails and key art for your game: layout ideas, effects, game-style text and every platform size.",
-      price: 9.99, platform: "runs on your PC", img: "tool-canvas.webp",
+      price: 14.99, platform: "runs on your PC", img: "tool-canvas.webp",
       alt: "RageRun Canvas: store images and capsules made from one design",
       buy: "https://ragerun.itch.io/canvas", buyLabel: "Buy on itch.io", page: "canvas/" }
   ],
