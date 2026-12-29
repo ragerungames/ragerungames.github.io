@@ -73,7 +73,7 @@ window.RR_CATALOG = {
     { slug: "cute-creature-creator", trailer: "WZGx0rRa_0w", name: "Cute Creature Creator", short: "Cute Creature Creator",
       blurb: "Build soft plush creatures with sliders. They hop, dance and squeak.",
       tags: ["Creature Creator", "12 starters"], price: 29.99, sale: { price: 14.99 },
-      launch: "2026-12-29", cat: "action", creator: true, id: 436638, img: 1, demo: "demos/cute-creature-creator/", icon: "ball" },
+      launch: "2026-12-29", cat: "action", creator: true, id: 436638, img: 2, demo: "demos/cute-creature-creator/", icon: "ball" },
 
     { slug: "urban-rides-controller", trailer: "ZlfIqFYcibQ", loop: "loops/urban-rides-controller.mp4", name: "Urban Rides Controller – Scooter, BMX & Hover Rides", short: "Urban Rides Controller",
       blurb: "Scooter, BMX, motorbike and hover rides in city, road and forest.",
