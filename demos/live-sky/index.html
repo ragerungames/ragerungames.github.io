@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Sky – Free Web Demo | RageRun Games</title>
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="Fly a UFO, a broom or a tiny jet beside real planes that are in the air right now, over real ground. Free in your browser, by RageRun Games.">
+<meta property="og:title" content="Live Sky: fly beside real planes, right now">
+<meta property="og:description" content="Free in your browser. Every other plane is a real one.">
+<meta property="og:image" content="https://ragerungames.com/game-live-sky.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0b0b0d; --panel: #151518; --line: #2b2a2e; --ink: #f6f5f4; --muted: #a5a3a6; --orange: #e3000f; --orange-ink: #b8000c; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+  a { color: inherit; }
+  header { display: flex; align-items: center; gap: 12px; justify-content: space-between; flex-wrap: wrap; padding: 14px 16px; max-width: 1312px; margin: 0 auto; }
+  .back { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; }
+  .back:hover { color: var(--ink); }
+  h1 { font-size: 20px; margin: 0; font-weight: 800; }
+  h1 span { color: var(--orange); }
+  .buy { text-decoration: none; background: var(--orange); color: #fff; font-weight: 800; font-size: 14px; padding: 9px 14px; border-radius: 10px; }
+  .buy:hover { background: var(--orange-ink); }
+  main { max-width: 1312px; margin: 0 auto; padding: 0 16px 24px; }
+  .stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; outline: none; }
+  .loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--panel); }
+  .loading b { font-size: 18px; }
+  .bar { width: min(360px, 70%); height: 10px; border-radius: 6px; background: var(--line); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--orange); transition: width .2s; }
+  .loading small { color: var(--muted); }
+  .error { position: absolute; left: 12px; right: 12px; top: 12px; background: #b3261e; color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 14px; display: none; }
+  .bar-under { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 12px; }
+  .keys { display: flex; gap: 8px 16px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+  kbd { font-family: inherit; font-size: 12px; font-weight: 600; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 2px 6px; }
+  button { font: inherit; font-weight: 700; font-size: 14px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+  button:hover { border-color: var(--ink); }
+  .note { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  .mobile-note { display: none; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; }
+  .why { margin-top: 16px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+  .why h2 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+  .why p { margin: 0 0 8px; color: var(--muted); font-size: 14px; line-height: 1.55; max-width: 95ch; }
+  .why p:last-child { margin-bottom: 0; }
+  .rr-discord { display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; margin-top: 16px; padding: 14px 16px; background: linear-gradient(135deg, #1f1e22, var(--panel)); border: 1px solid #3a383d; border-radius: 14px; }
+  .rr-discord .d-ico { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; background: #5865f2; display: grid; place-items: center; }
+  .rr-discord .d-text { flex: 1 1 220px; min-width: 0; }
+  .rr-discord .d-text b { display: block; font-size: 16px; font-weight: 800; }
+  .rr-discord .d-text span { color: var(--muted); font-size: 14px; }
+  .rr-discord .d-btn { text-decoration: none; background: #5865f2; color: #fff; font-weight: 800; font-size: 15px; padding: 11px 18px; border-radius: 10px; white-space: nowrap; }
+  .rr-discord .d-btn:hover { background: #4752c4; }
+  .rr-discord .d-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (max-width: 560px) { .rr-discord .d-btn { width: 100%; text-align: center; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="https://ragerungames.com/">← RageRun Games</a>
+  <h1>Live Sky <span>free web demo</span></h1>
+  <a class="buy" href="https://assetstore.unity.com/packages/package/446044?aid=1101l3IyVT" target="_blank" rel="noopener sponsored">Get the flying system for Unity</a>
+</header>
+<main>
+  <div class="mobile-note" id="mobile-note">This demo is made for a keyboard or gamepad. Please open it on a desktop or laptop.</div>
+  <div class="stage">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div class="loading" id="loading">
+      <b>Looking up who is in the air…</b>
+      <div class="bar"><i id="bar"></i></div>
+      <small id="pct">0%</small>
+    </div>
+    <div class="error" id="error"></div>
+  </div>
+  <div class="bar-under">
+    <div class="keys">
+      <span><kbd>M</kbd> ride and place</span>
+      <span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> fly</span>
+      <span><kbd>Z</kbd> boost</span>
+      <span><kbd>P</kbd> photo</span>
+      <span><kbd>T</kbd> next plane</span>
+      <span><kbd>R</kbd> back beside the plane</span>
+    </div>
+    <button id="fs" type="button">Fullscreen</button>
+  </div>
+  <p class="note">Click the game first so it gets your keys. Every other plane is a real one, shown a few seconds late. Your photos stay in this browser.</p>
+  <p class="note">Flight data: <a href="https://flyitalyadsb.com" target="_blank" rel="noopener">FlyItalyADSB</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Not for navigation.</p>
+  <section class="why">
+    <h2>Why is there no download?</h2>
+    <p>Live Sky only works live, and the live part isn't ours to give away. The plane positions come from FlyItalyADSB through our own access, with a limited number of requests a day. The ground comes straight from public map services (swisstopo, EOX, IGN, PDOK and USGS), which share it within fair limits. We can't pack either of them into a game or an asset, so Live Sky stays a free demo in the browser. On a busy day, when they are used up, real traffic from earlier flies instead.</p>
+    <p>The flying itself is ours: the jet, UFO, broom, carpet and eagle come from our <a href="../ultimate-flying-system/">Ultimate Flying System</a> for Unity. The live planes and the map are not part of that package.</p>
+  </section>
+  <div class="rr-discord">
+    <div class="d-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><circle cx="9" cy="12" r="1" fill="#fff"/><circle cx="12.5" cy="12" r="1" fill="#fff"/><circle cx="16" cy="12" r="1" fill="#fff"/></svg></div>
+    <div class="d-text"><b>Join the RageRun Discord</b><span>Ask questions, share what you build and hear about new assets.</span></div>
+    <a class="d-btn" href="https://discord.gg/kj8D8kwttZ" target="_blank" rel="noopener">Join our Discord</a>
+  </div>
+  <script>
+    /* Counts Discord button clicks under one shared total (shown on the home page with Shift + + + ). */
+    (function () {
+      var b = document.querySelector(".rr-discord .d-btn");
+      if (!b) return;
+      b.addEventListener("click", function () {
+        try { fetch("https://abacus.jasoncameron.dev/hit/ragerungames-site/social-discord", { keepalive: true }).catch(function () {}); } catch (e) {}
+      });
+    })();
+  </script>
+</main>
+<script>
+  if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) document.getElementById("mobile-note").style.display = "block";
+  const canvas = document.getElementById("unity-canvas");
+  const errorBox = document.getElementById("error");
+  function showBanner(msg, type) {
+    if (type !== "error") return;
+    errorBox.textContent = msg;
+    errorBox.style.display = "block";
+  }
+  const file = (end) => "Build/live-sky-play-8k3r5" + end + "?v=202612291738";
+  const config = {
+    frameworkUrl: file(".framework.js.unityweb"),
+    dataUrl: file(".data.unityweb"),
+    codeUrl: file(".wasm.unityweb"),
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "RageRun Games",
+    productName: "Live Sky",
+    productVersion: "0.4",
+    autoSyncPersistentDataPath: true,
+    showBanner: showBanner,
+  };
+  let flying = false;
+  const script = document.createElement("script");
+  script.src = file(".loader.js");
+  script.onload = () => {
+    createUnityInstance(canvas, config, (p) => {
+      document.getElementById("bar").style.width = (100 * p) + "%";
+      document.getElementById("pct").textContent = Math.round(100 * p) + "%";
+    }).then((instance) => {
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("fs").onclick = () => { instance.SetFullscreen(1); canvas.focus(); };
+      canvas.focus();
+    }).catch((message) => showBanner(String(message), "error"));
+  };
+  script.onerror = () => showBanner("The game files couldn't be loaded. Please refresh the page.", "error");
+  document.body.appendChild(script);
+  canvas.addEventListener("pointerdown", () => { canvas.focus(); flying = true; });
+  canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+  canvas.addEventListener("webglcontextlost", () => showBanner("The picture was lost. Please reload the page.", "error"));
+  /* W is a flying key and Ctrl + W closes the tab. The browser asks first while someone is flying. */
+  addEventListener("beforeunload", (e) => { if (flying) { e.preventDefault(); e.returnValue = ""; } });
+</script>
+<!-- Visit counter: always counts; hold Shift and press + three times to show or hide it (remembered in this browser, same switch as the home page). -->
+<div id="rr-visits" style="position:fixed;left:12px;bottom:12px;z-index:50;display:none;pointer-events:none;font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;color:#fff"></div>
+<script>
+(() => {
+  const BASE = "https://abacus.jasoncameron.dev", NS = "ragerungames-site", SLUG = "live-sky";
+  const box = document.getElementById("rr-visits");
+  const part = (text, bg, radius) => { const s = document.createElement("span"); s.textContent = text; s.style.cssText = "display:inline-block;padding:5px 9px;background:" + bg + ";border-radius:" + radius; return s; };
+  const render = (n) => { box.textContent = ""; box.append(part(SLUG + " visits", "#151518", "4px 0 0 4px"), part(String(n), "#e3000f", "0 4px 4px 0")); };
+  fetch(BASE + "/hit/" + NS + "/demo-" + SLUG, { cache: "no-store" }).then((r) => r.json()).then((d) => { if (typeof d.value === "number") render(d.value); }).catch(() => {});
+  /* Click tracker for the "Get it on the Asset Store" button; the count shows under the same Shift + + + switch. */
+  const buy = document.querySelector("a.buy");
+  const pill = document.createElement("span");
+  pill.style.cssText = "display:none;margin-left:8px;padding:2px 7px;border-radius:99px;background:rgba(0,0,0,.3);font:600 11px ui-monospace,Menlo,Consolas,monospace";
+  let buyN = null;
+  const buyKey = "demo-store-" + SLUG;
+  const sync = () => {
+    const on = box.style.display !== "none";
+    pill.style.display = on && buyN !== null ? "inline-block" : "none";
+    if (on && buyN === null) fetch(BASE + "/get/" + NS + "/" + buyKey, { cache: "no-store" }).then((r) => (r.ok ? r.json() : { value: 0 })).then((d) => { buyN = typeof d.value === "number" ? d.value : 0; pill.textContent = "clicks " + buyN; sync(); }).catch(() => {});
+  };
+  if (buy) {
+    buy.append(pill);
+    buy.addEventListener("click", () => {
+      fetch(BASE + "/hit/" + NS + "/" + buyKey, { keepalive: true }).then((r) => r.json()).then((d) => { if (typeof d.value === "number") { buyN = d.value; pill.textContent = "clicks " + buyN; sync(); } }).catch(() => {});
+    });
+  }
+  const KEY = "rr-visits-shown";
+  const show = (on) => { box.style.display = on ? "block" : "none"; try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {} sync(); };
+  try { if (localStorage.getItem(KEY) === "1") box.style.display = "block"; } catch (e) {} sync();
+  let taps = [];
+  addEventListener("keyup", (e) => { if (e.key === "Shift") taps = []; }, true);
+  addEventListener("keydown", (e) => {
+    const plus = e.key === "+" || e.code === "Equal" || e.code === "NumpadAdd";
+    if (!e.shiftKey || !plus || e.repeat) return;
+    const now = performance.now();
+    taps = taps.filter((t) => now - t < 2000); taps.push(now);
+    if (taps.length >= 3) { taps = []; show(box.style.display === "none"); }
+  }, true);
+})();
+</script>
+</body>
+</html>

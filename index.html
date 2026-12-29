@@ -488,7 +488,7 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
           <div class="eyebrow">Our games</div>
           <h2>Games by RageRun</h2>
         </div>
-        <p>The games we make with our own tools, for Steam.</p>
+        <p>The games we make with our own tools, for Steam and the browser.</p>
       </div>
       <div class="games">
         <article class="game">
@@ -514,6 +514,20 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
               <a class="btn btn-primary" data-track="steam-wishlist" href="https://store.steampowered.com/app/5505890/Uphill_Both_Ways/" target="_blank" rel="noopener">Wishlist on Steam<span class="vc" data-key="steam-wishlist"></span></a>
               <a class="btn" data-track="game-page-uphill" href="uphill-both-ways/">Game page &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="game" data-web>
+          <div class="game-art">
+            <img src="game-live-sky.webp?v=1" width="1200" height="675" alt="Live Sky: a small UFO flies beside a real airliner over the Swiss hills" loading="lazy">
+          </div>
+          <div class="game-body">
+            <h3><a href="demos/live-sky/" style="color:inherit;text-decoration:none">Live Sky</a></h3>
+            <p>Fly a UFO, a broom or an eagle beside real planes that are in the air right now. Free in your browser.</p>
+            <p style="font-size:13px">No download: the live flight data and the maps belong to others and come with limits, so we can't pack them into a game or an asset.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+              <a class="btn btn-primary" data-track="live-sky-play" href="demos/live-sky/">Play in your browser</a>
+              <a class="btn" data-track="live-sky-ufs" href="demos/ultimate-flying-system/">Flying system &rarr;</a>
             </div>
           </div>
         </article>
@@ -878,14 +892,14 @@ html.rr-counts .vc:not(:empty) { display: inline-block; }
     const TOOLS = (CATALOG.tools || []).filter((t) => !t.live || parseDay(t.live) <= T);
     window.RR_STORE = ASSETS.map((a) => "store-" + a.slug).concat(...TOOLS.map((t) => [t.track + "-buy", t.track + "-page"]));
     renderTools(TOOLS);
-    const nGames = document.querySelectorAll("#games .game").length;
+    const nGames = document.querySelectorAll("#games .game:not([data-web])").length;
     document.getElementById("st-tools").textContent = TOOLS.length;
     document.getElementById("st-tools-l").textContent = TOOLS.length === 1 ? "creator tool" : "creator tools";
     document.getElementById("st-tools-wrap").hidden = TOOLS.length === 0;
     document.getElementById("st-games").textContent = nGames;
     document.getElementById("st-games-l").textContent = nGames === 1 ? "Steam game" : "Steam games";
     document.getElementById("st-games-wrap").hidden = nGames === 0;
-    window.RR_DEMOS = [...new Set(ASSETS.filter((a) => a.demo).map((a) => a.demo.split("/")[1]))];
+    window.RR_DEMOS = [...new Set(ASSETS.filter((a) => a.demo).map((a) => a.demo.split("/")[1]).concat("live-sky"))];
     document.getElementById("st-live").textContent = ASSETS.filter((a) => !isSoon(a)).length;
     document.getElementById("st-demos").textContent = window.RR_DEMOS.length;
     document.getElementById("st-demos-wrap").hidden = window.RR_DEMOS.length === 0;
