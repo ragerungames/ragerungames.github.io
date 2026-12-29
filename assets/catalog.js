@@ -70,10 +70,10 @@ window.RR_CATALOG = {
   ],
 
   assets: [
-    { slug: "cute-creature-creator", name: "Cute Creature Creator", short: "Cute Creature Creator",
+    { slug: "cute-creature-creator", trailer: "WZGx0rRa_0w", name: "Cute Creature Creator", short: "Cute Creature Creator",
       blurb: "Build soft plush creatures with sliders. They hop, dance and squeak.",
       tags: ["Creature Creator", "12 starters"], price: 29.99, sale: { price: 14.99 },
-      launch: null /* hidden: set the publish day once it is live, e.g. "2026-12-29"; id = the number at the end of the store link, null links to the publisher page */, cat: "action", creator: true, id: null, img: 1, demo: "demos/cute-creature-creator/", icon: "ball" },
+      launch: "2026-12-29", cat: "action", creator: true, id: 436638, img: 1, demo: "demos/cute-creature-creator/", icon: "ball" },
 
     { slug: "urban-rides-controller", trailer: "ZlfIqFYcibQ", loop: "loops/urban-rides-controller.mp4", name: "Urban Rides Controller – Scooter, BMX & Hover Rides", short: "Urban Rides Controller",
       blurb: "Scooter, BMX, motorbike and hover rides in city, road and forest.",
