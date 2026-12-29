@@ -70,6 +70,11 @@ window.RR_CATALOG = {
   ],
 
   assets: [
+    { slug: "cute-creature-creator", name: "Cute Creature Creator", short: "Cute Creature Creator",
+      blurb: "Build soft plush creatures with sliders. They hop, dance and squeak.",
+      tags: ["Creature Creator", "12 starters"], price: 29.99, sale: { price: 14.99 },
+      launch: null /* hidden: set the publish day once it is live, e.g. "2026-12-29"; id = the number at the end of the store link, null links to the publisher page */, cat: "action", creator: true, id: null, img: 1, demo: "demos/cute-creature-creator/", icon: "ball" },
+
     { slug: "urban-rides-controller", trailer: "ZlfIqFYcibQ", loop: "loops/urban-rides-controller.mp4", name: "Urban Rides Controller – Scooter, BMX & Hover Rides", short: "Urban Rides Controller",
       blurb: "Scooter, BMX, motorbike and hover rides in city, road and forest.",
       tags: ["Park Builder", "16 riders"], price: 39.99, sale: { price: 19.99 },
@@ -83,7 +88,7 @@ window.RR_CATALOG = {
     { slug: "comedy-sound-synth-unity", trailer: "0vAIwwxMT6U", loop: "loops/comedy-sound-synth-unity.mp4", name: "Comedy Sound Synth: Cartoon SFX Designer & 294 Sounds", short: "Comedy Sound Synth",
       blurb: "Design cartoon boings, bonks and splats inside Unity, plus 294 ready sounds.",
       tags: ["Sound Designer", "294 sounds"], price: 19.99, sale: { price: 9.99 },
-      launch: "2026-12-19", cat: "action", creator: true, id: 427026, img: 1, demo: "demos/comedy-sound-synth/", icon: "ball" },
+      launch: "2026-12-19", cat: "action", creator: true, id: 427026, img: 2, demo: "demos/comedy-sound-synth/", icon: "ball" },
 
     { slug: "ultimate-flying-system", trailer: "JHjS4E1XCaQ", loop: "loops/ultimate-flying-system.mp4", name: "Ultimate Flying System: Flight Controllers and Creators", short: "Ultimate Flying System",
       blurb: "Planes, helicopters, a UFO, jetpacks and gliders on one set of controls.",
